@@ -184,7 +184,7 @@ h3 { font-weight: 500; font-size: 20px; line-height: 1.3; }
 .next-group + .next-group { margin-top: 40px; }
 .next-group h3 { font-size: 15px; color: var(--muted); font-weight: 500; margin-bottom: 8px; }
 .next-item {
-  display: grid; grid-template-columns: 220px minmax(0, 1.1fr) minmax(0, 1fr) auto; gap: 24px; align-items: baseline;
+  display: grid; grid-template-columns: 220px minmax(0, 1.1fr) minmax(0, 1fr) 180px; gap: 24px; align-items: baseline;
   padding: 18px 0; border-top: 1px solid var(--line);
 }
 .next-item:last-child { border-bottom: 1px solid var(--line); }
@@ -195,7 +195,7 @@ h3 { font-weight: 500; font-size: 20px; line-height: 1.3; }
 .next-place { font-weight: 500; }
 .next-place em { display: block; font-style: normal; font-weight: 400; font-size: 14px; color: var(--muted); }
 .next-what { color: var(--muted); }
-.next-source { font-size: 14px; color: var(--muted); }
+.next-source { font-size: 14px; color: var(--muted); justify-self: end; text-align: right; }
 .next-gate {
   margin-top: 32px; padding: 24px; background: var(--surface); border: 1px solid var(--line);
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
@@ -264,6 +264,7 @@ h3 { font-weight: 500; font-size: 20px; line-height: 1.3; }
   .story.is-static .moment { display: grid; }
   .story-side h2 { font-size: 26px; }
   .next-item { grid-template-columns: 1fr; gap: 4px; }
+  .next-source { justify-self: start; text-align: left; }
   .next-gate { flex-direction: column; align-items: flex-start; }
   .sheet-row { grid-template-columns: 1fr; gap: 10px; }
   .sheet-row .btn { justify-self: start; }
