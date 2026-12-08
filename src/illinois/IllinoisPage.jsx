@@ -43,7 +43,7 @@ export default function IllinoisPage() {
     const counts = new Map();
     rows.forEach((r) => counts.set(r.status, (counts.get(r.status) ?? 0) + 1));
     const statuses = [...counts.keys()].sort((a, b) => statusRank(a) - statusRank(b));
-    const verified = rows.map((r) => r.last_verified).filter(Boolean).sort().at(-1);
+    const verified = rows.map((r) => r.last_verified).filter(Boolean).sort().at(0);
     const unmatched = counties
       ? [...new Set(rows.filter((r) => !counties.some((c) => c.key === r.countyKey)).map((r) => r.county))]
       : [];
@@ -69,7 +69,7 @@ export default function IllinoisPage() {
           </h1>
           <p className="mt-1.5 text-[14px] text-slate-600 max-w-3xl leading-snug">
             Where Illinois counties and cities have paused data center projects or written rules for them.
-            {summary?.verified && <> Last verified {formatIsoDate(summary.verified)}.</>}
+            {summary?.verified && <> Every entry checked since {formatIsoDate(summary.verified)}.</>}
           </p>
           {summary && (
             <ul className="mt-3 flex flex-wrap gap-2" aria-label="Counts by status">

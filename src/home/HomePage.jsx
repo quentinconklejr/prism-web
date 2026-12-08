@@ -58,7 +58,8 @@ export default function HomePage() {
             <Hero data={data} />
             <Story data={data} />
             <WhatsNext rows={data.rows} />
-            <Offers />
+            <WhoFor />
+            <Offers rows={data.rows} />
             <Method />
             <About />
             <Brief />
@@ -146,6 +147,7 @@ function Hero({ data }) {
           <a className="btn btn-primary" href="/illinois">See the tracker</a>
           <a className="btn btn-secondary" href={BOOK_CALL}>Book a call</a>
         </div>
+        <PlaceLookup rows={rows} />
         <dl className="stats">
           {stats.map((s) => (
             <div key={s.label}>
@@ -154,7 +156,7 @@ function Hero({ data }) {
             </div>
           ))}
           <div>
-            <dt>last verified</dt>
+            <dt>every entry checked since</dt>
             <dd className="num num-date">{fmtIso(verified)}</dd>
           </div>
         </dl>
@@ -183,6 +185,54 @@ function Legend() {
       ))}
       <span className="legend-item legend-city"><i aria-hidden="true" />Dot: a city, village or town</span>
     </figcaption>
+  );
+}
+
+/* ---------- Place lookup ---------- */
+
+function PlaceLookup({ rows }) {
+  const [q, setQ] = useState('');
+  const query = q.trim().toLowerCase();
+  const hits = query.length < 2 ? [] : rows
+    .filter((r) => r.jurisdiction.toLowerCase().includes(query)
+      || `${r.county} county`.toLowerCase().includes(query))
+    .slice(0, 4);
+
+  return (
+    <div className="lookup">
+      <label htmlFor="lookup-input">Look up a town or county</label>
+      <input
+        id="lookup-input" type="search" autoComplete="off" spellCheck="false"
+        placeholder="Try Rockford or Kane County"
+        value={q} onChange={(e) => setQ(e.target.value)}
+      />
+      <div className="lookup-results" aria-live="polite">
+        {query.length >= 2 && (hits.length ? (
+          <ul>
+            {hits.map((r) => {
+              const src = r.sources?.[0];
+              const where = r.jurisdiction_type === 'County' ? 'County' : `${r.jurisdiction_type}, ${r.county} County`;
+              const next = r.ends_or_next_step && r.ends_or_next_step !== 'In effect' ? ` Next: ${r.ends_or_next_step}.` : '';
+              return (
+                <li key={r.id} className={`lookup-hit st-${r.status}`}>
+                  <p className="lookup-head">
+                    <strong>{r.jurisdiction}</strong>
+                    <span className="lookup-status">{statusInfo(r.status).label}</span>
+                  </p>
+                  <p className="lookup-meta">{where}. {r.action}. Since {r.since}.{next}</p>
+                  {src && <a className="lookup-source" href={src.url} target="_blank" rel="noreferrer">Source: {src.label}</a>}
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p className="lookup-none">
+            {q.trim()} isn&rsquo;t in the tracker yet. That means we haven&rsquo;t found an action there,
+            not that there isn&rsquo;t one. <a href={mailto(`Check a place: ${q.trim()}`)}>Ask us to check it</a>.
+          </p>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -347,6 +397,56 @@ function WhatsNext({ rows }) {
   );
 }
 
+/* ---------- Who it's for ---------- */
+
+const BUYERS = [
+  {
+    who: 'Developers and site selectors',
+    gets: 'Know when a pause ends, a draft posts or a vote is set in the towns and counties on your list.',
+    cta: 'See Rules Watch', href: '#offers',
+  },
+  {
+    who: 'Land use attorneys',
+    gets: 'Illinois data center rules compared provision by provision for a client matter, with a link to each source.',
+    cta: 'See the comparison memo', href: '#offers',
+  },
+  {
+    who: 'Investors',
+    gets: 'A short call on which Illinois counties are open, paused or writing rules, and what changes next.',
+    cta: 'Book a call', href: BOOK_CALL,
+  },
+  {
+    who: 'Consulting firms',
+    gets: 'A named subconsultant for Illinois data center rules and for checking the claims in a proposal.',
+    cta: 'See subconsultant work', href: '#offers',
+  },
+  {
+    who: 'Towns and counties',
+    gets: 'The tracker and the weekly email are free for Illinois local governments.',
+    cta: 'Get weekly updates', href: '#brief',
+  },
+];
+
+function WhoFor() {
+  return (
+    <section className="wrap section who" id="who" aria-labelledby="who-title">
+      <div className="section-head">
+        <h2 id="who-title">Who it&rsquo;s for</h2>
+        <p className="sub">One record of Illinois rules, used five ways.</p>
+      </div>
+      <ul className="sheet">
+        {BUYERS.map((b) => (
+          <li key={b.who} className="who-row">
+            <h3>{b.who}</h3>
+            <p>{b.gets}</p>
+            <a className="btn btn-secondary" href={b.href}>{b.cta}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 /* ---------- Offers ---------- */
 
 const OFFERS = [
@@ -376,7 +476,12 @@ const OFFERS = [
   },
 ];
 
-function Offers() {
+function Offers({ rows }) {
+  const sample = useMemo(() => {
+    const it = upcoming(rows).find((i) => i.exact && i.status === 'pause_in_effect');
+    return it ? { ...it, row: rows.find((r) => r.id === it.id) } : null;
+  }, [rows]);
+
   return (
     <section className="wrap section offers" id="offers" aria-labelledby="offers-title">
       <div className="section-head">
@@ -393,6 +498,21 @@ function Offers() {
           </li>
         ))}
       </ul>
+      {sample && (
+        <aside className="sample-alert" aria-labelledby="sample-title">
+          <p className="sample-label">Sample Rules Watch alert, built from the tracker</p>
+          <p className="sample-title" id="sample-title">
+            {sample.place} pause ends {fmtDate(sample.t)}, in {sample.days} days
+          </p>
+          <p className="sample-body">
+            {sample.type}, {sample.county} County. {sample.row?.action}. In effect since {sample.row?.since}.
+            Subscribers get a note like this before the date, then the agenda and any draft rules when they post.
+          </p>
+          {sample.source && (
+            <a className="sample-source" href={sample.source.url} target="_blank" rel="noreferrer">Source: {sample.source.label}</a>
+          )}
+        </aside>
+      )}
     </section>
   );
 }

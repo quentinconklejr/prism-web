@@ -26,7 +26,8 @@ export async function loadHomeData() {
   const counts = Object.fromEntries(Object.keys(STATUSES).map((s) => [s, 0]));
   rows.forEach((r) => { counts[r.status] = (counts[r.status] ?? 0) + 1; });
 
-  const verified = rows.map((r) => r.last_verified).filter(Boolean).sort().at(-1) ?? null;
+  // The oldest check, so one new row can't make the whole record look fresher than it is.
+  const verified = rows.map((r) => r.last_verified).filter(Boolean).sort().at(0) ?? null;
 
   // Scroll story: each row appears on the date it first acted.
   const events = rows
