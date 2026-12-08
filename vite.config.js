@@ -14,6 +14,9 @@ const illinoisRoute = () => {
     if (req.url === '/illinois' || req.url?.startsWith('/illinois?')) {
       req.url = req.url.replace('/illinois', '/illinois/index.html')
     }
+    if (req.url === '/preview' || req.url?.startsWith('/preview?')) {
+      req.url = req.url.replace('/preview', '/preview/index.html')
+    }
     next()
   }
   return {
@@ -30,6 +33,7 @@ export default defineConfig({
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         illinois: fileURLToPath(new URL('./illinois/index.html', import.meta.url)),
+        preview: fileURLToPath(new URL('./preview/index.html', import.meta.url)),
       },
     },
   },
