@@ -2,6 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     { "source": "/illinois", "destination": "/illinois/index.html" },
-    { "source": "/preview", "destination": "/preview/index.html" }
+    { "source": "/nuclear", "destination": "/nuclear/index.html" }
+  ],
+  "redirects": [
+    { "source": "/preview", "destination": "/", "permanent": false }
   ]
 }

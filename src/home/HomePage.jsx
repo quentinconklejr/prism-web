@@ -242,7 +242,7 @@ function Story({ data }) {
   const { events, outline, counties, verified } = data;
   const root = useRef(null);
   const mapRef = useRef(null);
-  const end = verified ? Date.parse(`${verified}T00:00:00Z`) : events.at(-1)?.t ?? Date.now();
+  const end = Math.max(events.at(-1)?.t ?? 0, verified ? Date.parse(`${verified}T00:00:00Z`) : 0) || Date.now();
 
   const moments = useMemo(() => {
     const picked = KEY_PLACES.map((p) => events.find((e) => e.jurisdiction === p)).filter(Boolean);
@@ -591,11 +591,11 @@ function Footer({ verified }) {
         <span className="wordmark"><Mark /><span>PRISM Siting</span></span>
         <nav aria-label="Footer">
           <a href="/illinois">Illinois tracker</a>
-          <a href="/">Nuclear siting model</a>
+          <a href="/nuclear">Nuclear siting model</a>
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
         </nav>
         <p className="fine">
-          This is research, not legal advice.{verified ? <> Data last verified {fmtIso(verified)}.</> : null}
+          This is research, not legal advice.{verified ? <> Every entry checked since {fmtIso(verified)}.</> : null}
         </p>
       </div>
     </footer>

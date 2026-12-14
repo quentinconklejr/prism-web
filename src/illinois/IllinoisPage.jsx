@@ -199,7 +199,7 @@ function Header() {
           </span>
         </a>
         <a
-          href="/"
+          href="/nuclear"
           className="text-[12px] font-medium text-slate-700 bg-white border border-slate-300 rounded-md px-2.5 py-1.5 shadow-sm hover:bg-slate-50 whitespace-nowrap"
         >
           National siting map
