@@ -85,7 +85,10 @@ to the person who asked, so you answer with one click.
 
 The Alton block in `#team` and the bar at the top of the page hide themselves at
 the deadline (Tue Dec 15, 2026, 4 PM Central). To feature the next RFP, edit
-`RFP` near the top of `src/home/HomePage.jsx`.
+`RFP` near the top of `src/home/HomePage.jsx`, replace `RFP_WEIGHTS` with that
+RFP's evaluation criteria, and rewrite the quoted points in the `.rfp-callout`
+list. Those quote the Alton RFP's Sections 6 and 7 and its Dec 9 Q&A addendum
+word for word, so check every quote against the new document.
 
 ## The shareable chart
 

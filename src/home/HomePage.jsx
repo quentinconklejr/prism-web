@@ -29,6 +29,17 @@ const RFP = {
   dueLabel: 'Tuesday, Dec 15 at 4 PM Central',
 };
 
+// RFP Section 6, "Selection Process and Evaluation Criteria". `ours` marks the
+// criteria a named records and data subconsultant speaks to.
+const RFP_WEIGHTS = [
+  { w: '25%', c: 'Understanding of the engagement and proposed approach' },
+  { w: '20%', c: 'Relevant experience with complex development review, municipal advisory services, and data center or comparable high-impact projects', ours: true },
+  { w: '20%', c: 'Experience developing and negotiating community benefits agreements or similar commitments' },
+  { w: '15%', c: 'Qualifications, availability, and organization of the proposed team', ours: true },
+  { w: '10%', c: 'Quality, clarity, and feasibility of the work plan and deliverables' },
+  { w: '10%', c: 'Cost proposal and overall value to the City' },
+];
+
 const firstSentence = (s, max = 150) => {
   const t = String(s ?? '').trim();
   const cut = t.search(/\.\s/);
@@ -167,7 +178,8 @@ function DeadlineBar() {
     <aside className="deadline-bar" aria-label="Open RFP">
       <div className="wrap deadline-row">
         <p>
-          Bidding on the {RFP.city}&rsquo;s data center advisory RFP? Proposals are due {RFP.dueLabel}
+          Bidding on the {RFP.city}&rsquo;s data center advisory RFP? Section 7 requires your proposal to
+          name and cost every subconsultant. Due {RFP.dueLabel}
           <span className="deadline-left num"> ({timeLeft(RFP.due - now)})</span>.
         </p>
         <a href="#team">Get the free subconsultant one-pager</a>
@@ -715,8 +727,8 @@ function Team() {
         <h2 id="team-title">Add a records and data subconsultant before your bid is due</h2>
         <p className="sub">
           For consulting firms bidding on an Illinois city or county data center RFP. You get a named
-          subconsultant for the local rules and the public record, and the paperwork for your Project
-          Team section before the deadline.
+          subconsultant for the local rules and the public record, with the roles, qualifications,
+          availability, rates and costs your Project Team and Cost Proposal sections ask for.
         </p>
       </div>
 
@@ -729,24 +741,52 @@ function Team() {
             </p>
           </div>
           <ul className="rfp-points">
-            <li>
-              <strong>The work is a review of a real proposal.</strong> TerraWatt has filed a rezoning
-              application for the former Alton Steel site, with conceptual engineering and site plans.
+            <li className="rfp-lead">
+              <strong>The City&rsquo;s submittal requirements ask for subconsultants by name and by
+              cost.</strong> Section 7, Project Team: &ldquo;Identify the project manager and all key
+              personnel and subconsultants. Include roles, responsibilities, relevant qualifications, and
+              availability.&rdquo; Section 7, Cost Proposal: &ldquo;Provide hourly rates by
+              classification, estimated hours and costs by task, reimbursable expenses, subconsultant
+              costs and markups, escalation provisions, and a proposed not-to-exceed amount.&rdquo; The
+              one-pager gives you our entry for each.
             </li>
             <li>
-              <strong>Teaming is expected.</strong> The City&rsquo;s Dec 9 Q&amp;A answers ask for sound,
-              air and water specialists on the consultant team, and for team qualifications and hourly
-              rates.
+              <strong>The City wants specialists on the team.</strong> Asked whether the consultant&rsquo;s
+              team should include sound, air and water specialists, the Dec 9 Q&amp;A addendum answers:
+              &ldquo;The consultant&rsquo;s team should include these specialists.&rdquo;
             </li>
             <li>
-              <strong>It scores.</strong> Team organization is 15% of the evaluation and relevant
-              experience is 20%. A named data center subconsultant speaks to both.
+              <strong>The City weighs how soon you can start.</strong> Section 6 says it may consider
+              &ldquo;the respondent&rsquo;s capacity to begin work promptly.&rdquo; We can start the day
+              after selection.
+            </li>
+            <li>
+              <strong>The work is a review of a real proposal.</strong> Per the addendum, TerraWatt
+              &ldquo;has submitted a formal rezoning application along with conceptual engineering/site
+              plans.&rdquo;
             </li>
             <li>
               <strong>The groundwork is done.</strong> We checked 39 of TerraWatt&rsquo;s public claims
               against the record on Nov 14 and listed eight gaps in the public record on Dec 3.
             </li>
           </ul>
+          <div className="rfp-weights">
+            <p className="rfp-weights-title">
+              Section 6 evaluation criteria, with the City&rsquo;s suggested weights
+            </p>
+            <ul>
+              {RFP_WEIGHTS.map((r) => (
+                <li key={r.c} className={r.ours ? 'is-ours' : undefined}>
+                  <span className="num">{r.w}</span>
+                  <span>
+                    {r.c}
+                    {r.ours && <em>A named data center subconsultant speaks to this.</em>}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="rfp-weights-note">The City notes the weights may be adjusted before evaluation.</p>
+          </div>
         </div>
       )}
 
@@ -768,8 +808,8 @@ function Team() {
               <dt>Rate sheet</dt>
               <dd>
                 <span className="num">$100</span> an hour with a cap set for the RFP, and hours shown by
-                task.{open && <> For Alton, the cap is <span className="num">$3,500</span>.</>} Work starts
-                after the city or county selects a team.
+                task.{open && <> For Alton, the cap is <span className="num">$3,500</span>.</>} We can start
+                the day after selection.
               </dd>
             </div>
             <div>
