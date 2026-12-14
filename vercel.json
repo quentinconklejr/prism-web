@@ -5,6 +5,9 @@
     { "source": "/nuclear", "destination": "/nuclear/index.html" }
   ],
   "redirects": [
-    { "source": "/preview", "destination": "/", "permanent": false }
+    { "source": "/preview", "destination": "/", "permanent": false },
+    { "source": "/subconsultant", "destination": "/#team", "permanent": false },
+    { "source": "/team", "destination": "/#team", "permanent": false },
+    { "source": "/alton", "destination": "/#team", "permanent": false }
   ]
 }

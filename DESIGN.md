@@ -61,6 +61,10 @@ Line length stays under 70 characters.
 - Links: `--text` with an underline offset 4px; hover turns the underline amber.
 - Offers are a price sheet (rows with hairlines), not a grid of cards.
 - Inputs: `--surface` fill, 1px `--line`, focus border amber.
+- Callouts (sample alert, RFP callout, payment note): `--surface` panel, 1px `--line`, 3px left border in amber (time-sensitive) or teal (done).
+- Trust strip: three columns split by hairlines, under the hero. Only proof that exists; outlets are named as sources the record cites, never as press coverage.
+- Lead form: two-column field rows, collapsing to one under 960px. One primary button. Email is the fallback link beside it, never the first step.
+- One button per product, with one verb: Start Rules Watch, Request a site screen, Request a memo, Add us to your team. "Book a call" appears once, in the hero.
 
 ## Motion
 
@@ -73,6 +77,7 @@ Line length stays under 70 characters.
 ## Imagery and icons
 
 - Only real data drawings: the map, the timeline, the calendar.
+- The one raster image is the shareable 2026 chart (`npm run chart`): drawn from the CSV in these tokens, 1200x630 at 2x, with its source, dates and a worded legend on the image so it still makes sense when forwarded.
 - No photos, no illustrations, no icon sets. The only glyph is the PRISM mark.
 
 ## Never

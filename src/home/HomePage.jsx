@@ -5,21 +5,40 @@ import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 import IllinoisMap from './IllinoisMap';
 import SignupForm from './SignupForm';
+import LeadForm from './LeadForm';
+import chart from './timeline-chart.json';
 import { bucketOf, fmtDate, fmtIso, fmtMonth, loadHomeData, upcoming } from './data';
+import { EMAIL, PRODUCTS, SUBCONSULTANT, openRequest, product } from './offers';
 import { STATUSES, statusInfo } from '../illinois/rules';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
-
-const EMAIL = 'quentin@prismsiting.com';
-// TODO(Quentin): swap these for the Cal.com link and Stripe payment links.
-const mailto = (subject) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`;
-const BOOK_CALL = mailto('Call about PRISM Siting');
 
 const reducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const STORY_START = Date.UTC(2026, 0, 1);
 const KEY_PLACES = ['Godfrey', 'Aurora', 'Logan County', 'Chicago', 'Lake County'];
+const SITE = 'https://www.prismsiting.com';
+
+// The live RFP the subconsultant section and the top bar speak to. Everything
+// deadline-specific hides itself once `due` passes; the rest of #team stays.
+const RFP = {
+  city: 'City of Alton',
+  title: 'Strategic Site Development & Community Benefits Advisory Services',
+  due: Date.parse('2026-12-15T16:00:00-06:00'),
+  dueLabel: 'Tuesday, Dec 15 at 4 PM Central',
+};
+
+// RFP Section 6, "Selection Process and Evaluation Criteria". `ours` marks the
+// criteria a named records and data subconsultant speaks to.
+const RFP_WEIGHTS = [
+  { w: '25%', c: 'Understanding of the engagement and proposed approach' },
+  { w: '20%', c: 'Relevant experience with complex development review, municipal advisory services, and data center or comparable high-impact projects', ours: true },
+  { w: '20%', c: 'Experience developing and negotiating community benefits agreements or similar commitments' },
+  { w: '15%', c: 'Qualifications, availability, and organization of the proposed team', ours: true },
+  { w: '10%', c: 'Quality, clarity, and feasibility of the work plan and deliverables' },
+  { w: '10%', c: 'Cost proposal and overall value to the City' },
+];
 
 const firstSentence = (s, max = 150) => {
   const t = String(s ?? '').trim();
@@ -28,9 +47,26 @@ const firstSentence = (s, max = 150) => {
   return one.length > max ? `${one.slice(0, max).replace(/\s+\S*$/, '')}.` : one;
 };
 
+function useNow(ms = 60_000) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(Date.now()), ms);
+    return () => window.clearInterval(id);
+  }, [ms]);
+  return now;
+}
+
+const timeLeft = (ms) => {
+  const h = Math.floor(ms / 3_600_000);
+  if (h < 1) return 'under an hour left';
+  if (h < 48) return `${h} ${h === 1 ? 'hour' : 'hours'} left`;
+  return `${Math.floor(h / 24)} days left`;
+};
+
 export default function HomePage() {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
+  const lenisRef = useRef(null);
 
   useEffect(() => {
     loadHomeData().then(setData).catch((e) => setError(String(e.message ?? e)));
@@ -40,26 +76,56 @@ export default function HomePage() {
   useEffect(() => {
     if (reducedMotion()) return undefined;
     const lenis = new Lenis({ lerp: 0.12 });
+    lenisRef.current = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     const tick = (time) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
-    return () => { gsap.ticker.remove(tick); lenis.destroy(); };
+    return () => { gsap.ticker.remove(tick); lenis.destroy(); lenisRef.current = null; };
   }, []);
+
+  // Links like prismsiting.com/#team (and /subconsultant, which redirects there)
+  // arrive before the sections exist. Once they render and the scroll story has
+  // added its pinned height, go to the section.
+  const ready = Boolean(data || error);
+  useEffect(() => {
+    if (!ready) return undefined;
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return undefined;
+    const raf = window.requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+      const el = document.getElementById(id);
+      if (!el) return;
+      const margin = parseFloat(window.getComputedStyle(el).scrollMarginTop) || 0;
+      if (lenisRef.current) lenisRef.current.scrollTo(el, { immediate: true, offset: -margin });
+      else el.scrollIntoView();
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [ready]);
 
   return (
     <div className="home">
       <a href="#main" className="skip">Skip to content</a>
+      <DeadlineBar />
       <Header />
       <main id="main">
-        {error && <p className="wrap load-error">Couldn't load the Illinois data. {error}</p>}
+        <PaidNote />
+        {error && <p className="wrap load-error">Couldn&rsquo;t load the Illinois data. {error}</p>}
         {data && (
           <>
             <Hero data={data} />
+            <Trust rows={data.rows} />
             <Story data={data} />
+            <Chart />
             <WhatsNext rows={data.rows} />
+          </>
+        )}
+        {ready && (
+          <>
             <WhoFor />
-            <Offers rows={data.rows} />
+            <Offers />
+            <Team />
+            <Request />
             <Method />
             <About />
             <Brief />
@@ -83,21 +149,77 @@ function Mark() {
   );
 }
 
+/* ---------- Calls to action ---------- */
+
+// Opens the request form (#request) with a topic picked.
+function RequestLink({ topic, need, className, children }) {
+  return (
+    <a href="#request" className={className} onClick={() => openRequest(topic, need)}>
+      {children}
+    </a>
+  );
+}
+
+// One verb, one button per product: Stripe checkout when its link is set,
+// otherwise the request form with that product picked.
+function ProductCta({ p, primary = false }) {
+  const cls = `btn ${primary ? 'btn-primary' : 'btn-secondary'}`;
+  if (p.href) return <a className={cls} href={p.href}>{p.cta}</a>;
+  if (p.stripe) return <a className={cls} href={p.stripe}>{p.cta}</a>;
+  return <RequestLink className={cls} topic={p.topic}>{p.cta}</RequestLink>;
+}
+
+/* ---------- Top of page ---------- */
+
+function DeadlineBar() {
+  const now = useNow();
+  if (now >= RFP.due) return null;
+  return (
+    <aside className="deadline-bar" aria-label="Open RFP">
+      <div className="wrap deadline-row">
+        <p>
+          Bidding on the {RFP.city}&rsquo;s data center advisory RFP? Section 7 requires your proposal to
+          name and cost every subconsultant. Due {RFP.dueLabel}
+          <span className="deadline-left num"> ({timeLeft(RFP.due - now)})</span>.
+        </p>
+        <a href="#team">Get the free subconsultant one-pager</a>
+      </div>
+    </aside>
+  );
+}
+
+function PaidNote() {
+  const [p] = useState(() => {
+    const key = new URLSearchParams(window.location.search).get('paid');
+    return key ? product(key) : null;
+  });
+  if (!p) return null;
+  return (
+    <div className="wrap">
+      <p className="paid-note" role="status">
+        <strong>Payment received for {p.name}.</strong> Stripe has emailed your receipt. Quentin will
+        write to you from {EMAIL} to get started
+        {p.key === 'rules-watch' ? ' and confirm the places you want watched' : ''}.
+      </p>
+    </div>
+  );
+}
+
 function Header() {
   return (
     <header className="site-header">
       <div className="wrap header-row">
-        <a href="/preview/" className="wordmark" aria-label="PRISM Siting home">
+        <a href="/" className="wordmark" aria-label="PRISM Siting home">
           <Mark />
           <span>PRISM Siting</span>
         </a>
         <nav aria-label="Main">
           <a href="/illinois">Tracker</a>
           <a href="#offers">Services</a>
-          <a href="#brief">Weekly updates</a>
+          <a href="#team">For consulting firms</a>
           <a href="#about">About</a>
         </nav>
-        <a className="btn btn-primary btn-sm" href={BOOK_CALL}>Book a call</a>
+        <a className="btn btn-primary btn-sm" href="#brief">Get the weekly</a>
       </div>
     </header>
   );
@@ -121,7 +243,7 @@ function Hero({ data }) {
       const split = SplitText.create('.hero h1', { type: 'lines', mask: 'lines' });
       const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
       tl.from(split.lines, { yPercent: 105, duration: 0.9, stagger: 0.08 })
-        .from('.hero .lead, .hero .actions', { y: 16, opacity: 0, duration: 0.7, stagger: 0.08 }, '-=0.6')
+        .from('.hero .lead, .hero .hero-stake, .hero .actions', { y: 16, opacity: 0, duration: 0.7, stagger: 0.08 }, '-=0.6')
         .fromTo('.hero .il-outline', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' }, 0.1)
         .from('.hero .il-grid', { opacity: 0, duration: 1.2 }, 0.5)
         .from('.hero .place', { opacity: 0, duration: 0.5, stagger: 0.025 }, 1.0);
@@ -139,13 +261,19 @@ function Hero({ data }) {
       <div className="hero-text">
         <h1 id="hero-title">Every Illinois data center rule, checked at the source.</h1>
         <p className="lead">
-          PRISM Siting tracks the Illinois counties, cities and villages that have paused data centers
-          or written rules for them. We turn that record into answers for consulting firms, investors,
-          land use attorneys and site selectors.
+          PRISM Siting is the record layer for Illinois data center siting: every county, city and
+          village that has paused data centers or written rules for them, with a source and the date
+          we last checked it. Built for consulting firms, investors, land use attorneys and site
+          selectors.
+        </p>
+        <p className="hero-stake">
+          Without it, you&rsquo;re back to reading agendas and filing FOIA requests in{' '}
+          <span className="num">{rows.length}</span> places yourself. The date you miss is the one that
+          costs you.
         </p>
         <div className="actions">
           <a className="btn btn-primary" href="/illinois">See the tracker</a>
-          <a className="btn btn-secondary" href={BOOK_CALL}>Book a call</a>
+          <RequestLink className="btn btn-secondary" topic="Book a call">Book a call</RequestLink>
         </div>
         <PlaceLookup rows={rows} />
         <dl className="stats">
@@ -185,6 +313,50 @@ function Legend() {
       ))}
       <span className="legend-item legend-city"><i aria-hidden="true" />Dot: a city, village or town</span>
     </figcaption>
+  );
+}
+
+/* ---------- Trust strip ---------- */
+
+// Only proof that exists. These outlets and offices are sources the record
+// cites, not outlets that have written about PRISM Siting, and the copy says so.
+const NAMED_SOURCES = [
+  'City of Aurora', 'Lake County', 'CBS Chicago', 'Shaw Local', 'RiverBender',
+  'Illinois Times', 'Rock River Current', '25 News', 'Northwest Herald',
+];
+
+function Trust({ rows }) {
+  const { named, more, newest, oldest } = useMemo(() => {
+    const all = new Set(rows.flatMap((r) => r.sources.map((s) => s.label)));
+    const inRecord = NAMED_SOURCES.filter((s) => all.has(s));
+    const dates = rows.map((r) => r.last_verified).filter(Boolean).sort();
+    return { named: inRecord, more: all.size - inRecord.length, newest: dates.at(-1), oldest: dates[0] };
+  }, [rows]);
+
+  return (
+    <section className="wrap trust" aria-label="Why the record holds up">
+      <ul className="trust-list">
+        <li>
+          <h3>Shared with the Champaign County Data Center Activities Task Force</h3>
+          <p>Our comparison brief on Illinois data center rules was shared with the county&rsquo;s task force.</p>
+        </li>
+        <li>
+          <h3>Built on what local governments and the press put on the record</h3>
+          <p>
+            {named.join(', ')}{more > 0 ? `, and ${more} more sources` : ''}. Every entry links to
+            the one it came from.
+          </p>
+        </li>
+        <li>
+          <h3>Re-checked, with the date shown</h3>
+          <p>
+            Updated <span className="num">{fmtIso(newest)}</span>. Every entry re-checked since{' '}
+            <span className="num">{fmtIso(oldest)}</span>. A record is only as good as the date it was
+            last checked.
+          </p>
+        </li>
+      </ul>
+    </section>
   );
 }
 
@@ -228,7 +400,10 @@ function PlaceLookup({ rows }) {
         ) : (
           <p className="lookup-none">
             {q.trim()} isn&rsquo;t in the tracker yet. That means we haven&rsquo;t found an action there,
-            not that there isn&rsquo;t one. <a href={mailto(`Check a place: ${q.trim()}`)}>Ask us to check it</a>.
+            not that there isn&rsquo;t one.{' '}
+            <RequestLink topic="Check a place" need={`Please check ${q.trim()} for data center rules or a pause.`}>
+              Ask us to check it
+            </RequestLink>.
           </p>
         ))}
       </div>
@@ -336,6 +511,35 @@ function Story({ data }) {
   );
 }
 
+/* ---------- 2026 in one chart ---------- */
+
+function Chart() {
+  const png = `${SITE}${chart.src}`;
+  const share = `mailto:?subject=${encodeURIComponent('Illinois data center actions in 2026, in one chart')}&body=${encodeURIComponent(
+    `${chart.places} Illinois counties, cities and villages acted on data centers in 2026.\n\nChart: ${png}\nEvery entry, with sources: ${SITE}/illinois`,
+  )}`;
+
+  return (
+    <section className="wrap section chart" id="chart" aria-labelledby="chart-title">
+      <div className="section-head">
+        <h2 id="chart-title">2026 in one chart</h2>
+        <p className="sub">
+          Forward it, drop it in a deck or bring it to a board meeting. It&rsquo;s drawn from the
+          tracker, and every point on it has a source there.
+        </p>
+      </div>
+      <figure className="chart-fig">
+        <img src={chart.src} width={chart.width} height={chart.height} alt={chart.alt} loading="lazy" decoding="async" />
+        <figcaption className="chart-actions">
+          <span>Chart as of <span className="num">{fmtIso(chart.asOf)}</span>.</span>
+          <a href={chart.src} download="PRISM-Siting_Illinois-data-center-actions-2026.png">Download the chart</a>
+          <a href={share}>Email it to a colleague</a>
+        </figcaption>
+      </figure>
+    </section>
+  );
+}
+
 /* ---------- What changes next ---------- */
 
 const FREE_ITEMS = 5;
@@ -351,13 +555,18 @@ function WhatsNext({ rows }) {
     groups.at(-1).items.push(it);
   });
 
+  const sample = useMemo(() => {
+    const it = items.find((i) => i.exact && i.status === 'pause_in_effect');
+    return it ? { ...it, row: rows.find((r) => r.id === it.id) } : null;
+  }, [items, rows]);
+
   return (
-    <section className="wrap section next" aria-labelledby="next-title">
+    <section className="wrap section next" id="next" aria-labelledby="next-title">
       <div className="section-head">
         <h2 id="next-title">What changes next</h2>
         <p className="sub">
-          Pauses ending and votes coming up across Illinois. Dates the record only gives as a month
-          are shown that way.
+          Pauses ending and votes coming up across Illinois. Miss one and a pause can end, or a rule
+          can pass, before you hear about it. Dates the record only gives as a month are shown that way.
         </p>
       </div>
       {groups.map((g) => (
@@ -387,11 +596,34 @@ function WhatsNext({ rows }) {
         </div>
       ))}
       <div className="next-gate">
-        <p>
-          {rest > 0 ? <><span className="num">{rest}</span> more dates are on the calendar. </> : null}
-          Rules Watch subscribers get an alert before each one.
-        </p>
-        <a className="btn btn-primary" href="#offers">Get Rules Watch</a>
+        {sample && (
+          <aside className="sample-alert" aria-labelledby="sample-title">
+            <p className="sample-label">Sample Rules Watch alert, built from today&rsquo;s tracker</p>
+            <p className="sample-meta"><span>From</span>PRISM Siting Rules Watch</p>
+            <p className="sample-meta"><span>Subject</span>
+              <strong id="sample-title">{sample.place} pause ends {fmtDate(sample.t)}, in {sample.days} days</strong>
+            </p>
+            <p className="sample-body">
+              {sample.type}, {sample.county} County. {sample.row?.action}. In effect since {sample.row?.since}.
+              We&rsquo;ll send the agenda and any draft rules when they post, and tell you what
+              changed after the board votes.
+            </p>
+            {sample.source && (
+              <a className="sample-source" href={sample.source.url} target="_blank" rel="noreferrer">Source: {sample.source.label}</a>
+            )}
+          </aside>
+        )}
+        <div className="gate-pitch">
+          <p className="gate-lead">
+            {rest > 0 ? <><span className="num">{rest}</span> more dates are on the calendar after these.</> : 'More dates are added as boards set them.'}
+          </p>
+          <p>
+            Rules Watch sends an alert like this one before each hearing, vote and pause end in the
+            places you pick. Without it, you find out from the minutes, after the vote.
+          </p>
+          <ProductCta p={product('rules-watch')} primary />
+          <p className="gate-fine">$300 a month.</p>
+        </div>
       </div>
     </section>
   );
@@ -402,28 +634,28 @@ function WhatsNext({ rows }) {
 const BUYERS = [
   {
     who: 'Developers and site selectors',
-    gets: 'Know when a pause ends, a draft posts or a vote is set in the towns and counties on your list.',
-    cta: 'See Rules Watch', href: '#offers',
+    gets: 'The local rules on a parcel before you commit to it: what applies, buildable acres after setbacks, and distance to power.',
+    p: product('site-screen'),
   },
   {
     who: 'Land use attorneys',
     gets: 'Illinois data center rules compared provision by provision for a client matter, with a link to each source.',
-    cta: 'See the comparison memo', href: '#offers',
+    p: product('memo'),
   },
   {
     who: 'Investors',
-    gets: 'A short call on which Illinois counties are open, paused or writing rules, and what changes next.',
-    cta: 'Book a call', href: BOOK_CALL,
+    gets: 'Which Illinois counties and towns are open, paused or writing rules, and an alert before that changes.',
+    p: product('rules-watch'),
   },
   {
     who: 'Consulting firms',
-    gets: 'A named subconsultant for Illinois data center rules and for checking the claims in a proposal.',
-    cta: 'See subconsultant work', href: '#offers',
+    gets: 'A named subconsultant for Illinois data center rules and the public record, with a one-pager ready before your bid is due.',
+    p: SUBCONSULTANT,
   },
   {
     who: 'Towns and counties',
     gets: 'The tracker and the weekly email are free for Illinois local governments.',
-    cta: 'Get weekly updates', href: '#brief',
+    p: { cta: 'Get the weekly', href: '#brief' },
   },
 ];
 
@@ -439,7 +671,7 @@ function WhoFor() {
           <li key={b.who} className="who-row">
             <h3>{b.who}</h3>
             <p>{b.gets}</p>
-            <a className="btn btn-secondary" href={b.href}>{b.cta}</a>
+            <ProductCta p={b.p} />
           </li>
         ))}
       </ul>
@@ -449,70 +681,189 @@ function WhoFor() {
 
 /* ---------- Offers ---------- */
 
-const OFFERS = [
-  {
-    name: 'Rules Watch',
-    what: 'An alert before each hearing, vote and pause end in the places you pick, with the source and what changed.',
-    price: '$300', per: 'per month',
-    cta: 'Start Rules Watch', subject: 'Rules Watch subscription',
-  },
-  {
-    name: 'Site screen',
-    what: 'One parcel: the local rules that apply, buildable acres after setbacks, and distance to power.',
-    price: '$2,500', per: 'per site',
-    cta: 'Request a site screen', subject: 'Site screen request',
-  },
-  {
-    name: 'Comparison memo',
-    what: "Illinois data center rules compared provision by provision, built around your question or your draft.",
-    price: '$1,500', per: 'per memo',
-    cta: 'Request a memo', subject: 'Comparison memo request',
-  },
-  {
-    name: 'Subconsultant work',
-    what: 'Rules comparisons and claim checks for firms reviewing a data center proposal for an Illinois city or county.',
-    price: 'Hourly', per: 'quoted per project',
-    cta: 'Add us to your team', subject: 'Subconsultant work',
-  },
-];
-
-function Offers({ rows }) {
-  const sample = useMemo(() => {
-    const it = upcoming(rows).find((i) => i.exact && i.status === 'pause_in_effect');
-    return it ? { ...it, row: rows.find((r) => r.id === it.id) } : null;
-  }, [rows]);
-
+function Offers() {
+  const canPay = PRODUCTS.some((p) => p.stripe);
   return (
     <section className="wrap section offers" id="offers" aria-labelledby="offers-title">
       <div className="section-head">
         <h2 id="offers-title">What we sell</h2>
-        <p className="sub">Finished work, priced up front. {/* TODO(Quentin): add turnaround times. */}</p>
+        <p className="sub">
+          Finished work, priced up front.{canPay ? ' Pay by card here, or ask a question first.' : ''}
+        </p>
       </div>
       <ul className="sheet">
-        {OFFERS.map((o) => (
-          <li key={o.name} className="sheet-row">
-            <h3>{o.name}</h3>
-            <p>{o.what}</p>
-            <span className="price"><span className="num">{o.price}</span><small>{o.per}</small></span>
-            <a className="btn btn-secondary" href={mailto(o.subject)}>{o.cta}</a>
+        {PRODUCTS.map((p) => (
+          <li key={p.key} className="sheet-row">
+            <h3>{p.name}</h3>
+            <p>{p.deliverable}</p>
+            <span className="price"><span className="num">{p.price}</span><small>{p.per}</small></span>
+            <span className="sheet-cta">
+              <ProductCta p={p} primary={p.key === 'rules-watch'} />
+              {p.stripe && (
+                <RequestLink className="sheet-ask" topic={p.topic}>Questions first? Ask here</RequestLink>
+              )}
+            </span>
           </li>
         ))}
+        <li className="sheet-row">
+          <h3>{SUBCONSULTANT.name}</h3>
+          <p>{SUBCONSULTANT.deliverable}</p>
+          <span className="price"><span className="num">{SUBCONSULTANT.price}</span><small>{SUBCONSULTANT.per}</small></span>
+          <span className="sheet-cta"><ProductCta p={SUBCONSULTANT} /></span>
+        </li>
       </ul>
-      {sample && (
-        <aside className="sample-alert" aria-labelledby="sample-title">
-          <p className="sample-label">Sample Rules Watch alert, built from the tracker</p>
-          <p className="sample-title" id="sample-title">
-            {sample.place} pause ends {fmtDate(sample.t)}, in {sample.days} days
-          </p>
-          <p className="sample-body">
-            {sample.type}, {sample.county} County. {sample.row?.action}. In effect since {sample.row?.since}.
-            Subscribers get a note like this before the date, then the agenda and any draft rules when they post.
-          </p>
-          {sample.source && (
-            <a className="sample-source" href={sample.source.url} target="_blank" rel="noreferrer">Source: {sample.source.label}</a>
-          )}
-        </aside>
+    </section>
+  );
+}
+
+/* ---------- Subconsultant (#team) ---------- */
+
+function Team() {
+  const now = useNow();
+  const open = now < RFP.due;
+  return (
+    <section className="wrap section team" id="team" aria-labelledby="team-title">
+      <div className="section-head">
+        <h2 id="team-title">Add a records and data subconsultant before your bid is due</h2>
+        <p className="sub">
+          For consulting firms bidding on an Illinois city or county data center RFP. You get a named
+          subconsultant for the local rules and the public record, with the roles, qualifications,
+          availability, rates and costs your Project Team and Cost Proposal sections ask for.
+        </p>
+      </div>
+
+      {open && (
+        <div className="rfp-callout">
+          <div className="rfp-head">
+            <p className="rfp-name">{RFP.city}: {RFP.title}</p>
+            <p className="rfp-due">
+              Proposals due {RFP.dueLabel}. <span className="num">{timeLeft(RFP.due - now)}</span>.
+            </p>
+          </div>
+          <ul className="rfp-points">
+            <li className="rfp-lead">
+              <strong>The City&rsquo;s submittal requirements ask for subconsultants by name and by
+              cost.</strong> Section 7, Project Team: &ldquo;Identify the project manager and all key
+              personnel and subconsultants. Include roles, responsibilities, relevant qualifications, and
+              availability.&rdquo; Section 7, Cost Proposal: &ldquo;Provide hourly rates by
+              classification, estimated hours and costs by task, reimbursable expenses, subconsultant
+              costs and markups, escalation provisions, and a proposed not-to-exceed amount.&rdquo; The
+              one-pager gives you our entry for each.
+            </li>
+            <li>
+              <strong>The City wants specialists on the team.</strong> Asked whether the consultant&rsquo;s
+              team should include sound, air and water specialists, the Dec 9 Q&amp;A addendum answers:
+              &ldquo;The consultant&rsquo;s team should include these specialists.&rdquo;
+            </li>
+            <li>
+              <strong>The City weighs how soon you can start.</strong> Section 6 says it may consider
+              &ldquo;the respondent&rsquo;s capacity to begin work promptly.&rdquo; We can start the day
+              after selection.
+            </li>
+            <li>
+              <strong>The work is a review of a real proposal.</strong> Per the addendum, TerraWatt
+              &ldquo;has submitted a formal rezoning application along with conceptual engineering/site
+              plans.&rdquo;
+            </li>
+            <li>
+              <strong>The groundwork is done.</strong> We checked 39 of TerraWatt&rsquo;s public claims
+              against the record on Nov 14 and listed eight gaps in the public record on Dec 3.
+            </li>
+          </ul>
+          <div className="rfp-weights">
+            <p className="rfp-weights-title">
+              Section 6 evaluation criteria, with the City&rsquo;s suggested weights
+            </p>
+            <ul>
+              {RFP_WEIGHTS.map((r) => (
+                <li key={r.c} className={r.ours ? 'is-ours' : undefined}>
+                  <span className="num">{r.w}</span>
+                  <span>
+                    {r.c}
+                    {r.ours && <em>A named data center subconsultant speaks to this.</em>}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="rfp-weights-note">The City notes the weights may be adjusted before evaluation.</p>
+          </div>
+        </div>
       )}
+
+      <div className="team-grid">
+        <div className="onepager">
+          <h3>The one-pager, free before your deadline</h3>
+          <dl>
+            <div>
+              <dt>Scope</dt>
+              <dd>
+                The records and data workstream, mapped to the RFP&rsquo;s own section numbers: local
+                rules compared with other Illinois communities on power, water, noise and generators;
+                information-gap memos and requests for information on the application; community
+                benefits terms benchmarked against other Illinois data center agreements in the public
+                record.
+              </dd>
+            </div>
+            <div>
+              <dt>Rate sheet</dt>
+              <dd>
+                <span className="num">$100</span> an hour with a cap set for the RFP, and hours shown by
+                task.{open && <> For Alton, the cap is <span className="num">$3,500</span>.</>} We can start
+                the day after selection.
+              </dd>
+            </div>
+            <div>
+              <dt>Bio</dt>
+              <dd>
+                Quentin Conkle Jr. runs PRISM Siting and studies at the University of Illinois
+                Urbana-Champaign. His comparison brief on Illinois data center rules was shared with the
+                Champaign County Data Center Activities Task Force.
+              </dd>
+            </div>
+            <div>
+              <dt>Conflicts</dt>
+              <dd>
+                No ties to {open ? 'TerraWatt, Alton Steel, Ameren or ' : ''}any data center developer.
+                We never lobby and never take a side on a project.
+              </dd>
+            </div>
+          </dl>
+          <p className="onepager-fine">
+            Ready to paste into your Project Team section. Free whether or not you add us.
+          </p>
+        </div>
+        <div className="team-form">
+          <h3>Get the one-pager</h3>
+          <LeadForm
+            id="team"
+            topics={['Subconsultant one-pager']}
+            defaultTopic="Subconsultant one-pager"
+            companyLabel="Firm"
+            companyRequired
+            needLabel="Which RFP, and when is it due?"
+            needPlaceholder={open ? `${RFP.city}, due Dec 15 at 4 PM. Anything your team still needs covered.` : 'The city or county, the RFP name and the due date.'}
+            submitLabel="Send me the one-pager"
+            doneText="Got it. The one-pager is on its way to your inbox, before your deadline."
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Request (#request) ---------- */
+
+function Request() {
+  return (
+    <section className="wrap section request" id="request" aria-labelledby="request-title">
+      <div className="section-head">
+        <h2 id="request-title">Tell us what you need</h2>
+        <p className="sub">
+          Book a call, request a site screen or a memo, or ask us to check a place. You&rsquo;ll hear
+          back from Quentin by email.
+        </p>
+      </div>
+      <LeadForm id="req" listen />
     </section>
   );
 }
@@ -552,7 +903,7 @@ function About() {
   return (
     <section className="wrap section about" id="about" aria-labelledby="about-title">
       <div className="section-head">
-        <h2 id="about-title">Who's behind it</h2>
+        <h2 id="about-title">Who&rsquo;s behind it</h2>
       </div>
       <div className="about-body">
         <p>
@@ -575,7 +926,10 @@ function Brief() {
     <section className="wrap section brief" id="brief" aria-labelledby="brief-title">
       <div className="section-head">
         <h2 id="brief-title">Weekly updates</h2>
-        <p className="sub">One free email a week with new pauses, votes and rule changes across Illinois.</p>
+        <p className="sub">
+          One free email a week with new pauses, votes and rule changes across Illinois. The easiest
+          way to keep the record in front of you.
+        </p>
       </div>
       <SignupForm />
     </section>
@@ -591,8 +945,13 @@ function Footer({ verified }) {
         <span className="wordmark"><Mark /><span>PRISM Siting</span></span>
         <nav aria-label="Footer">
           <a href="/illinois">Illinois tracker</a>
-          <a href="/nuclear">Nuclear siting model</a>
+          <a href="#offers">Services</a>
+          <a href="#team">For consulting firms</a>
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        </nav>
+        <nav aria-label="Tools" className="footer-tools">
+          <span>Tools</span>
+          <a href="/nuclear">Nuclear siting model</a>
         </nav>
         <p className="fine">
           This is research, not legal advice.{verified ? <> Every entry checked since {fmtIso(verified)}.</> : null}

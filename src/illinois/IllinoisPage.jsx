@@ -136,7 +136,8 @@ export default function IllinoisPage() {
   );
 }
 
-const SITE_SCREEN_MAILTO = `mailto:quentin@prismsiting.com?subject=${encodeURIComponent('Site screen request')}`;
+// Pricing, checkout and the request form live on the homepage.
+const SITE_SCREEN_HREF = '/#offers';
 
 function SiteScreenBox() {
   return (
@@ -149,7 +150,7 @@ function SiteScreenBox() {
         and distance to power.
       </p>
       <a
-        href={SITE_SCREEN_MAILTO}
+        href={SITE_SCREEN_HREF}
         className="mt-3 inline-block text-[13px] font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md px-3 py-1.5 shadow-sm"
       >
         Request a site screen

@@ -10,7 +10,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "explanations": "node scripts/generate-explanations.js",
-    "sample": "node scripts/sample.js"
+    "sample": "node scripts/sample.js",
+    "chart": "node scripts/build-timeline-chart.js"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.2",
