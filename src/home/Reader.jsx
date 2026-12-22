@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Highlights } from './Highlights';
+import { COUNTS } from '../deals/record';
 import { PAYMENTS, SCENE } from './deals';
 import { RequestLink, reducedMotion, setMotion } from './shared';
 
@@ -41,7 +42,7 @@ function HeroCopy({ still = false }) {
       </p>
       <div className="hero-cta">
         <RequestLink topic="Agreements sample" className="btn btn-primary">Get the sample</RequestLink>
-        <a className="btn btn-line" href="#compare">Compare four deals</a>
+        <a className="btn btn-line" href="/deals">See all {COUNTS.deals} deals</a>
       </div>
       {still && (
         <p className="motion-note">

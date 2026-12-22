@@ -152,6 +152,26 @@ export function Method() {
   );
 }
 
+export function NotFound() {
+  return (
+    <Shell>
+      <section className="phead on-ox" data-section-tone="dark">
+        <div className="wrap phead-grid is-plain"><div>
+          <h1>That page isn’t here</h1>
+          <p className="phead-lead">The address may be mistyped, or the page may have moved. Try one of these.</p>
+        </div></div>
+      </section>
+      <section className="psec" data-section-tone="light">
+        <div className="wrap"><ul className="doclist">
+          <li><a href="/deals">Signed deals</a><span>Every Illinois data center agreement on file, with page numbers.</span></li>
+          <li><a href="/illinois">Illinois tracker</a><span>Every county, city and village with a pause or rules.</span></li>
+          <li><a href="/">Homepage</a><span>What PRISM Siting does and how to reach us.</span></li>
+        </ul></div>
+      </section>
+    </Shell>
+  );
+}
+
 const basic = (path, title, description, name) => ({
   path, title: `${title} | PRISM Siting`, description, image: '/img/og.jpg', imageAlt: 'A page of a signed Illinois agreement with a clause highlighted.', lastmod: CHECKED,
   ld: [{ '@type': 'WebPage', name, description, url: SITE + path, dateModified: CHECKED, inLanguage: 'en-US', publisher: { '@type': 'Organization', name: 'PRISM Siting', url: SITE } }, crumbsLd([['PRISM Siting', '/'], [name, path]])],

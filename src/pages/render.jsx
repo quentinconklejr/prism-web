@@ -6,7 +6,7 @@ import { COUNTS, DEALS } from '../deals/record';
 import HomePage from '../home/HomePage';
 import { DealPage, DealsIndex, dealMeta } from './Deals';
 import { atlas, Directory, PlacePage, placeMeta } from './Places';
-import { META, Method, StateBills, StateTaxDeals } from './State';
+import { META, Method, NotFound, StateBills, StateTaxDeals } from './State';
 
 export function render({ csv, counties, outline }) {
   const rows = parseRules(csv);
@@ -21,6 +21,7 @@ export function render({ csv, counties, outline }) {
       page(<StateTaxDeals />, META.tax),
       page(<Method />, META.method),
     ],
+    missing: renderToStaticMarkup(<NotFound />),
     home: renderToStaticMarkup(<HomePage />),
     directory: renderToStaticMarkup(<Directory rows={rows} />),
     checked: rows.map((r) => r.last_verified).sort().at(-1),

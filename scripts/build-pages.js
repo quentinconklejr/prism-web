@@ -44,6 +44,10 @@ for (const p of out.pages) {
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, template.replace('<!--PAGE_HEAD-->', () => head(p)).replace('<!--PAGE_BODY-->', () => p.html));
 }
+// Vercel serves this for any address that doesn't exist.
+writeFileSync('dist/404.html', template
+  .replace('<!--PAGE_HEAD-->', '<title>Page not found | PRISM Siting</title>\n    <meta name="robots" content="noindex" />')
+  .replace('<!--PAGE_BODY-->', () => out.missing));
 rmSync('dist/pages', { recursive: true });
 
 // The homepage and the tracker draw themselves in the browser. Their markup is

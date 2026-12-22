@@ -122,7 +122,7 @@ export const DEALS = [
     more: [
       { label: 'Development payments', v: '$1,750,000, six times', t: 'Each one grows with inflation.', d: 'rollingmeadows-packet', p: 379 },
       { label: 'Property value floor', v: '$466,855,908', t: 'The minimum market value the agreement sets for property taxes.', d: 'rollingmeadows-packet', p: 376 },
-      { label: 'County tax break', v: 'City supports Class 6b', t: 'Cook County’s reduced assessment for industrial property.', d: 'rollingmeadows-packet', p: 368 },
+      { label: 'County tax break', v: 'City supports Class 6b', t: 'Cook County’s reduced assessment for industrial property. The support is in the council resolution.', d: 'rollingmeadows-packet', p: 360 },
       { label: 'Generators', v: 'Tests, outages and grid orders only', t: 'Tests run on weekdays between 7 and 5.', d: 'rollingmeadows-packet', p: 373 },
       { label: 'Jobs', v: '110 by the end of 2031', t: 'A commitment in the agreement.', d: 'rollingmeadows-packet', p: 372 },
     ],
@@ -208,10 +208,10 @@ export const DEALS = [
   {
     slug: 'compass-hoffman-estates', name: 'Compass, former Sears campus', who: 'Compass Datacenters ORD I, LLC', town: 'Hoffman Estates', county: 'Cook', date: 'Feb 2025', iso: '2025-02-17', size: '193 acres, five buildings, about 1.4 million square feet',
     status: 'approved', statusText: 'Compass signed on Feb 11, 2025 and the board approved it 6 to 0 on Feb 17. The village signature lines are blank in the posted packet.', pays: 4000000, lock: 'none', show: 'hoffman-money',
-    lead: 'Compass agreed to pay Hoffman Estates $800,000 for each of five buildings, $4 million in all. The village backs its Cook County tax break, and any payment comes back if the county says no.',
+    lead: 'Compass agreed to pay Hoffman Estates $800,000 for each of five buildings, $4 million in all. The village agreed to consider backing its Cook County tax break, and a building’s payment comes back if it doesn’t get one.',
     five: {
       money: { v: '$4,000,000', t: '$800,000 per building, due at the final certificate of occupancy.', d: 'hoffman-packet', p: 120, cite: 'hoffman-money' },
-      tax: { v: 'Village supports Class 6b', t: 'One ordinance backs the county tax break for all five buildings.', d: 'hoffman-packet', p: 119 },
+      tax: { v: 'Village will consider Class 6b', t: 'It agreed to consider an ordinance backing the county tax break. The staff summary says one ordinance would cover all five buildings (page 115).', d: 'hoffman-packet', p: 119 },
       water: none('The agreement doesn’t mention water use.'),
       rules: none('The agreement doesn’t limit later village rules. Site plans still need village approval.'),
       clock: { v: 'Ends with the tax break', t: 'The agreement runs as long as the Class 6b status does.', d: 'hoffman-packet', p: 123 },
@@ -229,7 +229,7 @@ export const DEALS = [
     lead: 'CloudHQ agreed to pay Mount Prospect $3 million for a path, a crossing and a splash pad. Money the village hasn’t used after five years goes back.',
     five: {
       money: { v: '$3,000,000', t: '$1 million for road work and $1.2 million for parks once the first building has financing and a permit, then $800,000 two years later (page 4).', d: 'mountprospect-35-25', p: 3, cite: 'mount-money' },
-      tax: { v: 'Second 12 years of Class 6b', t: 'The board recommended it in 2022, and the developer dropped its request for tax increment money.', d: 'mountprospect-34-22', p: 4 },
+      tax: { v: 'Class 6b renewal recommended', t: 'In 2022 the board recommended that a future board renew the county tax break for 12 more years. The developer said it would then drop its request for tax increment money.', d: 'mountprospect-34-22', p: 4 },
       water: none('These documents set no gallon limit.'),
       rules: none('These documents don’t limit later village rules.'),
       clock: { v: 'Five years', t: 'After that the village returns whatever it hasn’t spent.', d: 'mountprospect-35-25', p: 5 },
@@ -246,7 +246,7 @@ export const DEALS = [
     five: {
       money: { v: '$1,000,000', t: 'Four yearly payments of $250,000, starting with the building permit.', d: 'elkgrove-47-23', p: 13, cite: 'stream-money' },
       tax: { v: 'Village supports Class 6b', t: 'Cook County’s reduced assessment.', d: 'elkgrove-47-23', p: 11 },
-      water: { v: 'No gallon limit', t: 'The village promises enough water and sewer capacity for the project.', d: 'elkgrove-47-23', p: 13 },
+      water: { v: 'No gallon limit', t: 'The village promises enough water and sewer capacity for the project.', d: 'elkgrove-47-23', p: 14 },
       rules: { v: 'The agreement wins', t: 'It controls when village rules conflict with it.', d: 'elkgrove-47-23', p: 16 },
       clock: { v: '20 years', t: 'The term of the agreement.', d: 'elkgrove-47-23', p: 17 },
     },
@@ -256,11 +256,11 @@ export const DEALS = [
     gaps: [],
   },
   {
-    slug: '720-rohlwing-elk-grove-village', name: '720 Rohlwing Road', who: 'Nexstar', town: 'Elk Grove Village', county: 'Cook', date: 'Jul 2023, amended Jan 2026', iso: '2026-01-27', size: 'About 102 acres, with the southern 35 for data centers',
-    status: 'approved', statusText: 'The village board approved it in July 2023 and amended it in January 2026.', pays: 30715, lock: 'none',
-    lead: 'This annexation set aside about 35 acres for data centers for a one-time fee of $30,715.17, with no other impact fees.',
+    slug: '720-rohlwing-elk-grove-village', name: '720 Rohlwing Road', who: 'IL-720 Rohlwing Road, LLC and Nexstar', town: 'Elk Grove Village', county: 'Cook', date: 'Jul 2023, amended Jan 2026', iso: '2026-01-27', size: 'About 102 acres, with the southern 35 for data centers',
+    status: 'both', statusText: 'The village board approved it in July 2023. Both sides signed the amendment in January 2026.', pays: 30715, lock: 'none',
+    lead: 'This annexation set aside about 35 acres for data centers for a one-time fee of about $30,000, with no impact fees.',
     five: {
-      money: { v: '$30,715.17', t: 'An annexation fee. The village charges no other impact fees.', d: 'elkgrove-31-23', p: 9 },
+      money: { v: '$30,715.17', t: 'An annexation fee of $300 an acre. That’s the figure on the page; the words beside it say $29,700. No impact fees, though normal permit and tap-on charges apply.', d: 'elkgrove-31-23', p: 9 },
       tax: none('We found no electricity tax term.'),
       water: none('We found no gallon limit.'),
       rules: none('We haven’t found a term that limits later village rules.'),
@@ -277,7 +277,7 @@ export const DEALS = [
     lead: 'Elk Grove Village put together the land and agreed to sell it to Prime for about $30 million, with a deadline to break ground and a tax break Prime can lose.',
     five: {
       money: { v: '$30,064,324 for the land', t: 'The estimated price of six parcels the village assembled, with a $750,000 deposit (page 5).', d: 'elkgrove-53-21', p: 8, cite: 'prime-money' },
-      tax: { v: 'Class 6b, can be lost', t: 'The village supports the county tax break and can pull it on a default (page 17).', d: 'elkgrove-53-21', p: 14 },
+      tax: { v: 'Class 6b, can be lost', t: 'The village adopts a resolution for the county tax break. It can refuse on a default, and can take back relief if building never starts or the use changes (page 17).', d: 'elkgrove-53-21', p: 14 },
       water: none('We found no gallon limit.'),
       rules: none('We haven’t found a term that limits later village rules.'),
       clock: { v: 'May 15, 2023', t: 'The groundbreaking deadline.', d: 'elkgrove-53-21', p: 8 },
@@ -290,13 +290,13 @@ export const DEALS = [
   {
     slug: 'the-grove-sugar-grove', name: 'The Grove', who: 'Sugar Grove LLC, a Crown Community Development company', town: 'Sugar Grove', county: 'Kane', date: 'Sep 2024', iso: '2024-09-10', size: 'About 760 acres of mixed uses, with data centers allowed in one area',
     status: 'both', statusText: 'The village posts a signed copy of the annexation agreement.', pays: null, paysText: 'Village pays the developer', lock: 'yes', show: 'sugargrove-money',
-    lead: 'In Sugar Grove the money runs the other way. Tax increment repays the developer up to $109.2 million, and later village rules can’t restrict the site.',
+    lead: 'In Sugar Grove the money runs the other way. Tax increment repays the developer up to $109.2 million plus interest, and stricter zoning passed later doesn’t reach the site.',
     five: {
-      money: { v: 'Up to $109,213,421 to the developer', t: 'Paid back from 80% of the added property tax on the site.', d: 'sugargrove-rda', p: 21, cite: 'sugargrove-money' },
-      tax: { v: '80% of the increment', t: 'Through December 31, 2048 (page 28).', d: 'sugargrove-rda', p: 20 },
+      money: { v: 'Up to $109,213,421 to the developer', t: 'Principal, with interest on top. It’s paid from the added property tax on the site.', d: 'sugargrove-rda', p: 21, cite: 'sugargrove-money' },
+      tax: { v: '80% of the increment', t: 'Set aside for the developer each year, after the village’s costs.', d: 'sugargrove-rda', p: 20 },
       water: { v: 'Owner builds a tank', t: 'A 750,000-gallon water tank.', d: 'sugargrove-annex', p: 26 },
-      rules: { v: 'No later rule can restrict it', t: 'That includes the special use rule the village passed for data centers in June 2026.', d: 'sugargrove-annex', p: 16 },
-      clock: { v: 'December 31, 2048', t: 'The last year of tax increment payments.', d: 'sugargrove-rda', p: 28 },
+      rules: { v: 'Zoning is frozen', t: 'No stricter village zoning or development rule applies during the agreement. Life safety changes and new state or federal laws still do.', d: 'sugargrove-annex', p: 16 },
+      clock: { v: 'December 31, 2048', t: 'The latest the agreement can end. It ends sooner if the developer is paid in full.', d: 'sugargrove-rda', p: 28 },
     },
     more: [
       { label: 'Open space', v: '30%', t: 'Of the whole site.', d: 'sugargrove-annex', p: 17 },
@@ -318,7 +318,7 @@ export const DEALS = [
     more: [
       { label: 'Donations', v: 'None owed', t: 'No school, park, fire or other contributions.', d: 'wooddale-r24-11', p: 12 },
       { label: 'Zoning', v: 'No rezoning without consent', t: 'The city won’t rezone the site during the agreement unless the owner agrees.', d: 'wooddale-r24-11', p: 11 },
-      { label: 'Term', v: '15 years', t: 'The use stays permitted after it ends.', d: 'wooddale-r24-11', p: 14 },
+      { label: 'Term', v: '15 years', t: 'The use stays permitted after it ends (page 11).', d: 'wooddale-r24-11', p: 14 },
     ],
     gaps: ['The Nov 30, 2023 development agreement, which holds the incentive.'],
   },
@@ -362,7 +362,7 @@ export const DEALS = [
       clock: { v: 'Two years to start', t: 'After that, the codes in force at the time apply. Each permit has three years to finish.', d: 'itasca-ch3', p: 5 },
     },
     more: [
-      { label: 'Security', v: '110%', t: 'Of the estimated cost of the site improvements.', d: 'itasca-ch3', p: 6 },
+      { label: 'Security', v: '110%', t: 'Of the estimated cost of the public improvements.', d: 'itasca-ch3', p: 6 },
     ],
     gaps: [],
   },
