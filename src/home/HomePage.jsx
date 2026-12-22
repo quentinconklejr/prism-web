@@ -62,7 +62,7 @@ export default function HomePage() {
   return (
     <div className="home">
       <a href="#compare" className="skip">Skip to the deals</a>
-      <SiteHeader home onFind={() => setFinding(true)} onSample={() => openRequest('Agreements sample')} />
+      <SiteHeader onFind={() => setFinding(true)} onSample={() => openRequest('Agreements sample')} />
       <main id="main">
         <PaidNote />
         <Reader />

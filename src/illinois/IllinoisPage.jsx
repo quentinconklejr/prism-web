@@ -61,7 +61,7 @@ export default function IllinoisPage() {
 
   return (
     <div className="min-h-[100dvh] bg-[#e9ebef]">
-      <SiteHeader />
+      <SiteHeader page="illinois" />
 
       <section className="tracker-top" data-section-tone="dark" aria-labelledby="tracker-title">
         <div>
@@ -107,6 +107,16 @@ export default function IllinoisPage() {
               <aside className="space-y-5">
                 <SignupForm />
                 <SiteScreenBox />
+                <section aria-labelledby="nuclear-heading" className="bg-white border border-slate-200 p-5">
+                  <h2 id="nuclear-heading" className="text-[16px] font-semibold text-slate-800 leading-snug">Looking at new nuclear?</h2>
+                  <p className="mt-1 text-[15px] text-slate-600 leading-snug">
+                    The nuclear map scores US counties for a new reactor on six criteria. Pick an Illinois
+                    county there and it shows these rules too.
+                  </p>
+                  <a href="/nuclear" className="mt-3 inline-block text-[15px] font-medium text-slate-800 border border-slate-300 rounded-md px-3 py-1.5 hover:border-slate-800">
+                    Open the nuclear map
+                  </a>
+                </section>
                 <section className="bg-white border border-slate-200  p-4 text-[15px] text-slate-600 leading-snug space-y-2">
                   <h2 className="text-[16px] font-semibold text-slate-800">Reading the map</h2>
                   <p>

@@ -148,7 +148,7 @@ export function Footer() {
           <a href="/illinois">Illinois tracker</a>
           <a href="/#offers">Services</a>
           <a href="/#about">About</a>
-          <a href="/nuclear">Nuclear siting model</a>
+          <a href="/nuclear">Nuclear map</a>
         </nav>
       </div>
       <div className="wrap foot-end">

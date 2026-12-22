@@ -66,6 +66,10 @@ One family: Mona Sans, variable width. Wide and medium for headings, normal widt
 - Finder: `/` or Ctrl K opens a search over every tracked place and deal.
 - Held column: a deal kept for clients shows how many terms are on file and a button to ask for it. Nothing is blurred or faked.
 
+## Tools
+
+The Illinois tracker and the nuclear map use the same header, type and colors as the site, and stay denser because people work in them. Steel blue is a good score, oxblood is the brand, a pause, or a high cost. An Illinois county picked on the nuclear map shows its data center rules from the tracker.
+
 ## Words
 
 Plain and specific. No em dashes, no arrows in buttons, no invented logos, quotes or counts. If a document is missing, the page says "Not on file". Anything signed by one side only says so.

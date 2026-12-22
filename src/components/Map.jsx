@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import mapboxgl from 'mapbox-gl';
 import {
-  COST_RAMP, COST_SCALE_MIN, COST_SCALE_MAX,
+  COST_RAMP, SCORE_RAMP, COST_SCALE_MIN, COST_SCALE_MAX,
   CAPEX_PER_KW_BASE, fmtPerKw, fmtTotalCapex, fmtVsBaseline,
 } from '../cost';
 
@@ -24,19 +24,8 @@ const FIPS_ABBR = ['match', ['get', 'state_fips'],
   '',
 ];
 
-// ColorBrewer YlGn 6-class — perceptually uniform, colorblind-safe.
-// Low score (worst site) → pale yellow, high score (best site) → deep green.
-const YLGN_STOPS = [
-  '#ffffcc',
-  '#d9f0a3',
-  '#addd8e',
-  '#78c679',
-  '#31a354',
-  '#006837',
-];
-
 // Neutral light gray for counties with no score (filtered out / no data)
-const NO_DATA_COLOR = '#f0f0f0';
+const NO_DATA_COLOR = '#eceef1';
 
 function prepareCountyGeo(raw) {
   return {
@@ -164,13 +153,13 @@ export default function Map({
         paint: { 'fill-color': '#e2e8f0', 'fill-opacity': 0 },
       }, firstLabelId);
 
-      // Coal overlay (violet border)
+      // Coal overlay (black border)
       map.addLayer({
         id: 'county-coal',
         type: 'line',
         source: 'counties',
         filter: ['in', ['get', 'GEOID'], ['literal', []]],
-        paint: { 'line-color': '#7c3aed', 'line-width': 2.0, 'line-opacity': 0.85 },
+        paint: { 'line-color': '#17181c', 'line-width': 2.0, 'line-opacity': 0.85 },
       }, firstLabelId);
 
       // Pareto outline — subtle amber/gold
@@ -179,7 +168,7 @@ export default function Map({
         type: 'line',
         source: 'counties',
         filter: ['in', ['get', 'GEOID'], ['literal', []]],
-        paint: { 'line-color': '#d4a843', 'line-width': 1, 'line-opacity': 0.6 },
+        paint: { 'line-color': '#e0a100', 'line-width': 1.4, 'line-opacity': 0.9 },
       }, firstLabelId);
 
       // Selected county — white halo for contrast against any fill color
@@ -191,13 +180,13 @@ export default function Map({
         paint: { 'line-color': '#ffffff', 'line-width': 6, 'line-opacity': 0.85 },
       }, firstLabelId);
 
-      // Selected county — blue ring on top of halo
+      // Selected county — oxblood ring on top of halo
       map.addLayer({
         id: 'county-selected',
         type: 'line',
         source: 'counties',
         filter: ['==', ['get', 'GEOID'], ''],
-        paint: { 'line-color': '#2563eb', 'line-width': 3 },
+        paint: { 'line-color': '#5a1022', 'line-width': 3 },
       }, firstLabelId);
 
       // State borders — dark slate, visually dominant on light map
@@ -243,18 +232,18 @@ export default function Map({
         const mode  = reactorRef.current;
         const label = mode === 'LWR' ? 'MCDA Score' : 'SMR Score';
         const coalMw  = row.has_coal_plant
-          ? `<br/><span style="color:#7c3aed">Coal: ${(row.coal_capacity_mw ?? 0).toFixed(0)} MW</span>` : '';
+          ? `<br/><span style="color:#17181c;font-weight:600">Coal: ${(row.coal_capacity_mw ?? 0).toFixed(0)} MW</span>` : '';
         const pareto  = row.on_nsga2_pareto && mode === 'LWR'
-          ? `<br/><span style="color:#d97706;font-weight:600">★ Pareto-Optimal</span>` : '';
+          ? `<br/><span style="color:#8a5a00;font-weight:600">★ Pareto-Optimal</span>` : '';
 
-        const head = `<span style="font-weight:600;color:#1e293b">${row.county_name}, ${row.state}</span><br/>`;
+        const head = `<span style="font-weight:600;color:#17181c">${row.county_name}, ${row.state}</span><br/>`;
 
         const body = layerRef.current === 'cost'
           ? (row.est_capex_per_kw == null
-              ? `<span style="color:#64748b">No cost data — outside the source report's coverage.</span>`
+              ? `<span style="color:#50545e">No cost data. Outside the source report's coverage.</span>`
               : `Est. capital cost: <b>${fmtPerKw(row.est_capex_per_kw)}/kW</b><br/>` +
                 `Est. total (480 MW): <b>${fmtTotalCapex(row.est_total_capex)}</b><br/>` +
-                `<span style="color:#64748b">Labor index ${row.location_factor.toFixed(3)} — ${fmtVsBaseline(row.location_factor)}</span><br/>` +
+                `<span style="color:#50545e">Labor index ${row.location_factor.toFixed(3)}, ${fmtVsBaseline(row.location_factor)}</span><br/>` +
                 `${label}: ${row[sc]?.toFixed(3) ?? 'N/A'}`)
           : `${label}: <b>${row[sc]?.toFixed(3) ?? 'N/A'}</b><br/>` +
             `Seismic: ${(row.pga_max ?? 0).toFixed(3)} g<br/>` +
@@ -319,7 +308,7 @@ function applyPaint(map, activeRows, scoreCol, showCoal, coalLookup, reactorMode
       const scores = activeRows.map((r) => r[scoreCol]).filter((v) => v != null);
       mn   = scores.length ? Math.min(...scores) : 0;
       mx   = scores.length ? Math.max(...scores) : 1;
-      ramp = YLGN_STOPS;
+      ramp = SCORE_RAMP;
     }
     const range = Math.max(mx - mn, 1e-9);
 

@@ -36,16 +36,12 @@ export const COST_SCALE_MAX = 1.25;
 // a general cost-of-building index, and it is strictly a labor adjustment.
 export const COST_LAYER_LABEL = 'Construction labor cost index';
 
-// ColorBrewer YlOrBr — sequential, CVD-safe, and warm, so it never reads as the
-// cool YlGn suitability ramp at a glance. Dark = expensive.
-export const COST_RAMP = [
-  '#fff7bc',
-  '#fee391',
-  '#fec44f',
-  '#fe9929',
-  '#ec7014',
-  '#8c2d04',
-];
+// Site colors (DESIGN.md). Both ramps run light to dark in one hue, so they hold
+// up with color blindness. Blue is suitability (dark = better) and oxblood is
+// cost (dark = expensive), so neither reads as the other at a glance.
+export const SCORE_RAMP = ['#edf2f7', '#c9d8e6', '#9bb7d0', '#6590b6', '#2f5c8a', '#14304d'];
+
+export const COST_RAMP = ['#f7eef0', '#e9c9d0', '#d39aa7', '#b05a6e', '#8a2f45', '#5a1022'];
 
 /**
  * Normalise a cost index to 0-1 against the FIXED bounds above, where 1 = cheapest.

@@ -12,6 +12,9 @@
         document.documentElement.dataset.motion = saved || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on');
       })();
     </script>
+    <script type="speculationrules">
+      { "prefetch": [{ "urls": ["/", "/illinois", "/nuclear"], "eagerness": "moderate" }] }
+    </script>
     <title>Illinois data center rules by county and town | PRISM Siting</title>
     <meta name="description" content="Map and table of the Illinois counties, cities and villages that have paused data centers or written rules for them, with a source and checked date for every entry." />
     <meta name="theme-color" content="#5A1022" />

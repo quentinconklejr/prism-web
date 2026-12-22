@@ -69,15 +69,19 @@
 @starting-style { .site-menu:popover-open { opacity: 0; transform: translateY(-16px); } }
 .site-menu .menu-btn { display: block; margin-left: auto; }
 .site-header .site-menu nav { display: grid; gap: 4px; margin: 12vh 0 0; }
-.site-header .site-menu nav a { font-size: clamp(34px, 10vw, 56px); line-height: 1.1; font-weight: 560; font-stretch: 110%; letter-spacing: -0.03em; }
+.site-header .site-menu nav a { justify-self: start; font-size: clamp(34px, 10vw, 56px); line-height: 1.1; font-weight: 560; font-stretch: 110%; letter-spacing: -0.03em; }
 
+.site-header.is-bar { position: relative; flex: none; background: var(--ox); }
+.is-bar .header-row { max-width: none; height: 64px; padding: 0 20px; }
+
+@media (max-width: 1180px) { .find-btn kbd { display: none; } .site-header nav { gap: 16px; } }
+@media (min-width: 961px) and (max-width: 1100px) { .header-row > nav a[href$='#about'] { display: none; } .header-row { gap: 16px; } }
 @media (max-width: 960px) {
   .menu-btn { display: block; }
   .header-row { gap: 10px !important; }
-  .header-row > .menu-btn:only-of-type { margin-left: auto; }
+  .header-row > .wordmark { margin-right: auto; }
   .header-row { height: 64px; }
   .site-header nav { display: none; }
-  .find-btn { margin-left: auto; }
   .find-btn kbd { display: none; }
 }
 @media (max-width: 480px) { .site-header .btn-primary { display: none; } }

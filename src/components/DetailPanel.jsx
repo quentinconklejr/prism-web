@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import ExplanationPanel from './ExplanationPanel';
+import LocalRules from './LocalRules';
 import {
   PLANT_NET_MW, COST_LAYER_LABEL, CAPEX_PER_KW_BASE,
   fmtPerKw, fmtTotalCapex, fmtVsBaseline,
@@ -32,13 +33,13 @@ export default function DetailPanel({ row, reactorMode, rankMax, coalLookup }) {
 
   if (!row) {
     return (
-      <div className="flex flex-col items-center justify-center h-full text-slate-500 text-[13px] gap-3 px-5 bg-white">
+      <div className="flex flex-col items-center justify-center h-full text-slate-500 text-[14px] gap-3 px-5 bg-white">
         <svg className="w-10 h-10 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
         </svg>
         <p className="text-center font-medium text-slate-500">Click a county on the map to view its profile.</p>
-        <p className="text-[12px] text-slate-500 text-center leading-snug">
-          Darker blue = higher score. Amber outlines mark Pareto-front sites (★).
+        <p className="text-[13px] text-slate-500 text-center leading-snug">
+          Darker blue is a higher score. Gold outlines mark Pareto-front sites (★).
         </p>
       </div>
     );
@@ -107,7 +108,7 @@ export default function DetailPanel({ row, reactorMode, rankMax, coalLookup }) {
   }
 
   return (
-    <div className="flex flex-col h-full overflow-y-auto bg-white">
+    <div className="flex flex-col h-full overflow-y-auto bg-white" tabIndex={0} role="region" aria-label={`${row.county_name}, ${row.state} profile`}>
       <div className="px-4 py-3 space-y-3">
 
         {/* County name + Pareto badge */}
@@ -116,7 +117,7 @@ export default function DetailPanel({ row, reactorMode, rankMax, coalLookup }) {
             {row.county_name}, {row.state}
           </h2>
           {isPareto && (
-            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300 whitespace-nowrap">
+            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[12px] font-bold bg-amber-100 text-amber-800 border border-amber-300 whitespace-nowrap">
               ★ Pareto Tier 1
             </span>
           )}
@@ -144,12 +145,14 @@ export default function DetailPanel({ row, reactorMode, rankMax, coalLookup }) {
           )}
         </div>
 
+        <LocalRules geoid={row.geoid} county={row.county_name} />
+
         <ExplanationPanel countyId={row.geoid} />
 
         {/* Per-criterion bars */}
         {barVals && (
           <div className="space-y-1.5">
-            <SectionHeader>Criterion Scores</SectionHeader>
+            <SectionHeader>Criterion scores</SectionHeader>
             {BAR_LABELS.map((label, i) => (
               <BarRow key={label} label={label} value={barVals[i]} />
             ))}
@@ -158,10 +161,10 @@ export default function DetailPanel({ row, reactorMode, rankMax, coalLookup }) {
 
         {/* Safety */}
         <div className="space-y-1">
-          <SectionHeader>Safety Criteria</SectionHeader>
-          <Bullet label="Seismic Risk">{pga.toFixed(3)} g — {seismicTxt}</Bullet>
-          <Bullet label="Flood Risk">{(sfha * 100).toFixed(1)}% SFHA — {floodTxt}</Bullet>
-          <Bullet label="Population Density">{popD.toFixed(1)} /km² — {popTxt}</Bullet>
+          <SectionHeader>Safety</SectionHeader>
+          <Bullet label="Seismic Risk">{pga.toFixed(3)} g, {seismicTxt}</Bullet>
+          <Bullet label="Flood Risk">{(sfha * 100).toFixed(1)}% SFHA, {floodTxt}</Bullet>
+          <Bullet label="Population Density">{popD.toFixed(1)} /km², {popTxt}</Bullet>
           {row.pct_military != null && row.pct_military > 0 && (
             <Bullet label="Military Coverage">{(row.pct_military * 100).toFixed(1)}% of county</Bullet>
           )}
@@ -169,7 +172,7 @@ export default function DetailPanel({ row, reactorMode, rankMax, coalLookup }) {
 
         {/* Infrastructure */}
         <div className="space-y-1">
-          <SectionHeader>Infrastructure &amp; Demand</SectionHeader>
+          <SectionHeader>Infrastructure and demand</SectionHeader>
           {waterStr && <Bullet label="Nearest Water">{waterStr}</Bullet>}
           {gridStr  && <Bullet label="Transmission">{gridStr}</Bullet>}
           {energyStr && <Bullet label="Energy Demand">{energyStr}</Bullet>}
@@ -180,7 +183,7 @@ export default function DetailPanel({ row, reactorMode, rankMax, coalLookup }) {
 
         {/* Construction cost — a parallel axis, never folded into the score above */}
         <div className="space-y-1">
-          <SectionHeader>Estimated Construction Cost</SectionHeader>
+          <SectionHeader>Estimated construction cost</SectionHeader>
           {row.est_capex_per_kw != null ? (
             <>
               <div className="grid grid-cols-2 gap-2">
@@ -191,19 +194,19 @@ export default function DetailPanel({ row, reactorMode, rankMax, coalLookup }) {
                 />
               </div>
               <Bullet label={COST_LAYER_LABEL}>
-                {row.location_factor.toFixed(3)} — {fmtVsBaseline(row.location_factor)} (1.00)
+                {row.location_factor.toFixed(3)}, {fmtVsBaseline(row.location_factor)} (1.00)
               </Bullet>
-              <p className="text-[11px] leading-snug text-slate-500 pt-0.5">
+              <p className="text-[12px] leading-snug text-slate-500 pt-0.5">
                 State-level construction labor adjustment (EIA/S&amp;L 2023, SL-018001 Rev A,
                 App. A). Applied to the {fmtPerKw(CAPEX_PER_KW_BASE)}/kW SMR overnight capital cost from Case 10
-                ({PLANT_NET_MW} MW net). Reflects craft wage rates and labor productivity only —
-                it does not include seismic or environmental cost factors, which are scored
+                ({PLANT_NET_MW} MW net). Reflects craft wage rates and labor productivity only.
+                It does not include seismic or environmental cost factors, which are scored
                 separately. Not included in the suitability score.
               </p>
             </>
           ) : (
-            <p className="text-[12px] leading-snug text-slate-500">
-              No cost estimate — this county is outside the coverage of the source report.
+            <p className="text-[13px] leading-snug text-slate-500">
+              No cost estimate. This county is outside the coverage of the source report.
             </p>
           )}
         </div>
@@ -222,7 +225,7 @@ export default function DetailPanel({ row, reactorMode, rankMax, coalLookup }) {
         )}
         {isPareto && (
           <AlertBox color="amber">
-            ★ Pareto-front site — no other county in the dataset scores better on all six criteria at once.
+            ★ Pareto-front site: no other county in the dataset scores better on all six criteria at once.
           </AlertBox>
         )}
 
@@ -233,7 +236,7 @@ export default function DetailPanel({ row, reactorMode, rankMax, coalLookup }) {
 
 function SectionHeader({ children }) {
   return (
-    <div className="text-[13px] font-semibold text-[#374151] border-b border-slate-200 pb-1 mb-1.5">
+    <div className="text-[14px] font-semibold text-slate-800 border-b border-slate-200 pb-1 mb-1.5">
       {children}
     </div>
   );
@@ -241,35 +244,35 @@ function SectionHeader({ children }) {
 
 function ScoreCard({ label, value, sub, accent }) {
   return (
-    <div className={`rounded-lg border p-2.5 ${
+    <div className={`border p-2.5 ${
       accent
         ? 'bg-blue-50 border-blue-200'
         : 'bg-slate-50 border-slate-200'
     }`}>
-      <div className="text-[10px] uppercase tracking-wide text-slate-500 font-semibold">{label}</div>
+      <div className="text-[12px] text-slate-500 font-semibold">{label}</div>
       <div className={`text-[17px] font-bold leading-tight mt-0.5 ${
         accent ? 'text-blue-700' : 'text-slate-800'
       }`}>
         {value}
       </div>
-      {sub && <div className="text-[10px] text-slate-500 mt-0.5">{sub}</div>}
+      {sub && <div className="text-[12px] text-slate-500 mt-0.5">{sub}</div>}
     </div>
   );
 }
 
 function BarRow({ label, value }) {
   const pct = Math.max(0, Math.min(1, value ?? 0));
-  const color = pct >= 0.70 ? '#166534' : pct >= 0.45 ? '#1d4ed8' : '#93c5fd';
+  const color = pct >= 0.70 ? '#14304d' : pct >= 0.45 ? '#2f5c8a' : '#9bb7d0';
   return (
     <div className="flex items-center gap-2">
-      <span className="text-[12px] text-slate-500 w-[118px] shrink-0 truncate">{label}</span>
+      <span className="text-[13px] text-slate-500 w-[118px] shrink-0 truncate">{label}</span>
       <div className="flex-1 bg-slate-100 rounded-full h-2.5 overflow-hidden">
         <div
           className="h-full rounded-full transition-all duration-300"
           style={{ width: `${pct * 100}%`, background: color }}
         />
       </div>
-      <span className="text-[11px] font-mono text-slate-600 w-9 text-right tabular-nums">
+      <span className="text-[12px] text-slate-600 w-9 text-right">
         {(pct * 100).toFixed(0)}%
       </span>
     </div>
@@ -278,7 +281,7 @@ function BarRow({ label, value }) {
 
 function Bullet({ label, children }) {
   return (
-    <p className="text-[12px] text-slate-600 leading-snug">
+    <p className="text-[13px] text-slate-600 leading-snug">
       <span className="font-medium text-slate-700">{label}:</span>{' '}{children}
     </p>
   );
@@ -292,7 +295,7 @@ function AlertBox({ color, children }) {
     green:  'bg-green-50 border-green-200 text-green-800',
   };
   return (
-    <div className={`rounded-lg border px-3 py-2 text-[12px] leading-snug ${styles[color]}`}>
+    <div className={`border px-3 py-2 text-[13px] leading-snug ${styles[color]}`}>
       {children}
     </div>
   );
