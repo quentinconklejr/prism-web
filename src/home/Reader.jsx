@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import pages from './record-pages.json';
 import { PAYMENTS, SCENE } from './deals';
-import { RequestLink, reducedMotion } from './shared';
+import { RequestLink, reducedMotion, setMotion } from './shared';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -40,7 +40,7 @@ function Amount({ value }) {
   return <span ref={ref} className="ledger-amount" aria-hidden="true">${(value * 1e6).toLocaleString('en-US')}</span>;
 }
 
-function HeroCopy() {
+function HeroCopy({ still = false }) {
   return (
     <div className="hero-copy">
       <h1><span className="ln"><span>Read the deal</span></span> <span className="ln"><span>the last town</span></span> <span className="ln"><span>signed.</span></span></h1>
@@ -53,6 +53,11 @@ function HeroCopy() {
         <RequestLink topic="Agreements sample" className="btn btn-primary">Get the sample</RequestLink>
         <a className="btn btn-line" href="#compare">Compare four deals</a>
       </div>
+      {still && (
+        <p className="motion-note">
+          Your device asks for less motion, so the animation is off. <button type="button" onClick={() => setMotion(true)}>Turn on motion</button>
+        </p>
+      )}
     </div>
   );
 }
@@ -208,7 +213,7 @@ function StillReader() {
   return (
     <>
       <section className="reader-still on-ox" data-section-tone="dark">
-        <HeroCopy />
+        <HeroCopy still />
         <img src="/record/2026-23-p1.webp" alt="Cover of Yorkville Ordinance 2026-23" className="still-cover" />
       </section>
       <section className="still-pages" data-section-tone="slate" aria-label="Project Cardinal, read from the page">

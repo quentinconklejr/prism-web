@@ -57,7 +57,7 @@ One family: Mona Sans, variable width. Wide and medium for headings, normal widt
 - One long scene: the packet of documents opens, turns its pages and gets highlighted as you scroll. Everything else stays still until someone uses it.
 - Ease `cubic-bezier(0.2, 0.7, 0.1, 1)`. Things you press answer in 180 to 420ms.
 - Page to page moves use the browser's view transitions.
-- Reduced motion: the scene becomes a plain list of pages with the highlights already on.
+- Reduced motion: the scene becomes a plain list of pages with the highlights already on. A button in the hero and footer lets anyone switch motion on or off (`?motion=on` does the same).
 
 ## Components
 

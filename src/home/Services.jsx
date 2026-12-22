@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { product, SUBCONSULTANT, EMAIL } from './offers';
-import { RequestLink } from './shared';
+import { RequestLink, reducedMotion, setMotion } from './shared';
 import LeadForm from './LeadForm';
 import SignupForm from './SignupForm';
 import { Mark } from '../ui/SiteHeader';
@@ -154,6 +154,7 @@ export function Footer() {
       <div className="wrap foot-end">
         <span className="wordmark"><Mark /><span>PRISM Siting</span></span>
         <p>Research, not legal advice. Illinois only.</p>
+        <button type="button" className="motion-btn" onClick={() => setMotion(reducedMotion())}>{reducedMotion() ? 'Turn on motion' : 'Turn off motion'}</button>
       </div>
     </footer>
   );

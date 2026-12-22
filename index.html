@@ -5,6 +5,14 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#5A1022" />
+    <script>
+      // Follow the system's reduced-motion setting unless this visitor chose otherwise.
+      (function () {
+        var m = new URLSearchParams(location.search).get('motion'), saved = null;
+        try { if (m === 'on' || m === 'off') localStorage.setItem('motion', m); saved = localStorage.getItem('motion'); } catch (e) { saved = m; }
+        document.documentElement.dataset.motion = saved || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on');
+      })();
+    </script>
     <title>PRISM Siting | Illinois data center agreements, read page by page</title>
     <meta name="description" content="What Illinois towns signed with data center developers: payments, power, water and deadlines, with the page number beside each one. For consulting firms and land use attorneys." />
     <link rel="canonical" href="https://www.prismsiting.com/" />

@@ -4,6 +4,14 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Follow the system's reduced-motion setting unless this visitor chose otherwise.
+      (function () {
+        var m = new URLSearchParams(location.search).get('motion'), saved = null;
+        try { if (m === 'on' || m === 'off') localStorage.setItem('motion', m); saved = localStorage.getItem('motion'); } catch (e) { saved = m; }
+        document.documentElement.dataset.motion = saved || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on');
+      })();
+    </script>
     <title>Illinois data center rules by county and town | PRISM Siting</title>
     <meta name="description" content="Map and table of the Illinois counties, cities and villages that have paused data centers or written rules for them, with a source and checked date for every entry." />
     <meta name="theme-color" content="#5A1022" />
