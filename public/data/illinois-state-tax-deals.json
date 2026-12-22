@@ -1,0 +1,311 @@
+[
+ {
+  "company": "Digital Realty Trust, LP",
+  "year": 2020,
+  "town": "Franklin Park",
+  "investment": 404482346,
+  "benefit": 25280147,
+  "jobs": 20,
+  "underserved": true
+ },
+ {
+  "company": "STACK Infrastructure",
+  "year": 2020,
+  "town": "Elk Grove Village",
+  "investment": 250000000,
+  "benefit": 15625000,
+  "jobs": 20,
+  "underserved": false
+ },
+ {
+  "company": "NTT Global Data Centers",
+  "year": 2020,
+  "town": "Itasca",
+  "investment": 276000000,
+  "benefit": 17250000,
+  "jobs": 20,
+  "underserved": false
+ },
+ {
+  "company": "T5@Chicago II, LLC",
+  "year": 2020,
+  "town": "Elk Grove Village",
+  "investment": 250000000,
+  "benefit": 15625000,
+  "jobs": 20,
+  "underserved": false
+ },
+ {
+  "company": "Coresite, L.P.",
+  "year": 2020,
+  "town": "Chicago",
+  "investment": 250000000,
+  "benefit": 15625000,
+  "jobs": 20,
+  "underserved": false
+ },
+ {
+  "company": "Microsoft Corporation",
+  "year": 2020,
+  "town": "Elk Grove Village",
+  "investment": 252000000,
+  "benefit": 15750000,
+  "jobs": 20,
+  "underserved": false
+ },
+ {
+  "company": "Microsoft Corporation",
+  "year": 2021,
+  "town": "Northlake",
+  "investment": 388134927,
+  "benefit": 24258433,
+  "jobs": 20,
+  "underserved": false
+ },
+ {
+  "company": "Microsoft Corporation",
+  "year": 2021,
+  "town": "Hoffman Estates",
+  "investment": 275000000,
+  "benefit": 17187500,
+  "jobs": 20,
+  "underserved": false
+ },
+ {
+  "company": "Quality Technology Service (QTS)",
+  "year": 2021,
+  "town": "Chicago",
+  "investment": 250000000,
+  "benefit": 15625000,
+  "jobs": 20,
+  "underserved": false
+ },
+ {
+  "company": "Goldframe LLC",
+  "year": 2021,
+  "town": "DeKalb",
+  "investment": 800000000,
+  "benefit": 50000000,
+  "jobs": 50,
+  "underserved": true
+ },
+ {
+  "company": "SDC CHI I, LLC",
+  "year": 2021,
+  "town": "Elk Grove Village",
+  "investment": 250000000,
+  "benefit": 15625000,
+  "jobs": 20,
+  "underserved": true
+ },
+ {
+  "company": "Aligned Data Centers",
+  "year": 2021,
+  "town": "Northlake",
+  "investment": 252500000,
+  "benefit": 15781250,
+  "jobs": 20,
+  "underserved": false
+ },
+ {
+  "company": "Digital Realty Trust, LP",
+  "year": 2021,
+  "town": "Elk Grove Village",
+  "investment": 280608349,
+  "benefit": 17538022,
+  "jobs": 29,
+  "underserved": true
+ },
+ {
+  "company": "CyrusOne (C1 Chicago)",
+  "year": 2022,
+  "town": "Aurora",
+  "investment": 250000000,
+  "benefit": 15625000,
+  "jobs": 20,
+  "underserved": false
+ },
+ {
+  "company": "SDC CHI II Busse, LLC",
+  "year": 2022,
+  "town": "Elk Grove Village",
+  "investment": 250000000,
+  "benefit": 15625000,
+  "jobs": 20,
+  "underserved": true
+ },
+ {
+  "company": "MEDP Mission Critical Facility, LLC dba Metro Edge",
+  "year": 2023,
+  "town": "Chicago",
+  "investment": 257123954,
+  "benefit": 16070247,
+  "jobs": 20,
+  "underserved": true
+ },
+ {
+  "company": "Elk Grove Village Property LLC (Phase 1)",
+  "year": 2023,
+  "town": "Elk Grove Village",
+  "investment": 517200000,
+  "benefit": 32325000,
+  "jobs": 20,
+  "underserved": false
+ },
+ {
+  "company": "Serverfarm LLC dba SF CH1, LLC",
+  "year": 2023,
+  "town": "Chicago",
+  "investment": 285000000,
+  "benefit": 17812500,
+  "jobs": 29,
+  "underserved": true
+ },
+ {
+  "company": "EdgeConneX, Inc.",
+  "year": 2023,
+  "town": "Elk Grove Village",
+  "investment": 250000000,
+  "benefit": 15625000,
+  "jobs": 20,
+  "underserved": true
+ },
+ {
+  "company": "Aligned Data Centers (EGV) PropCo, LLC",
+  "year": 2023,
+  "town": "Elk Grove Village",
+  "investment": 285000000,
+  "benefit": 17812500,
+  "jobs": 21,
+  "underserved": false
+ },
+ {
+  "company": "Chirisa Volo LLC",
+  "year": 2023,
+  "town": "Volo",
+  "investment": 262000000,
+  "benefit": 16375000,
+  "jobs": 20,
+  "underserved": false
+ },
+ {
+  "company": "Equinix LLC",
+  "year": 2024,
+  "town": "Elk Grove Village",
+  "investment": 250000000,
+  "benefit": 15625000,
+  "jobs": 20,
+  "underserved": true
+ },
+ {
+  "company": "Iron Mountain Data Centers, LLC",
+  "year": 2024,
+  "town": "Des Plaines",
+  "investment": 320000000,
+  "benefit": 20000000,
+  "jobs": 22,
+  "underserved": true
+ },
+ {
+  "company": "T5@Chicago III, LP",
+  "year": 2024,
+  "town": "Northlake",
+  "investment": 252000000,
+  "benefit": 15750000,
+  "jobs": 20,
+  "underserved": false
+ },
+ {
+  "company": "C1 Chicago Aurora III LLC",
+  "year": 2024,
+  "town": "Aurora",
+  "investment": 250000000,
+  "benefit": 15625000,
+  "jobs": 20,
+  "underserved": true,
+  "deal": "cyrusone-aurora"
+ },
+ {
+  "company": "C1 Chicago 1 LLC, C1 Chicago 2 LLC",
+  "year": 2024,
+  "town": "Wood Dale",
+  "investment": 250000000,
+  "benefit": 15625000,
+  "jobs": 20,
+  "underserved": false,
+  "deal": "cyrusone-wood-dale"
+ },
+ {
+  "company": "C1 Yorkville LLC",
+  "year": 2024,
+  "town": "Yorkville",
+  "investment": 250000000,
+  "benefit": 15625000,
+  "jobs": 20,
+  "underserved": false,
+  "deal": "cyrusone-yorkville"
+ },
+ {
+  "company": "T5@Chicago IV, LP",
+  "year": 2025,
+  "town": "Grayslake",
+  "investment": 250000000,
+  "benefit": 15625000,
+  "jobs": 20,
+  "underserved": false
+ },
+ {
+  "company": "2425 Busse Road LLC (CenterSquare ORD2)",
+  "year": 2025,
+  "town": "Elk Grove Village",
+  "investment": 274152813,
+  "benefit": 17134551,
+  "jobs": 20,
+  "underserved": true
+ },
+ {
+  "company": "4513 Western Avenue LLC (CenterSquare ORD4)",
+  "year": 2025,
+  "town": "Lisle",
+  "investment": 258374703,
+  "benefit": 16148419,
+  "jobs": 20,
+  "underserved": true
+ },
+ {
+  "company": "Oracle America, Inc.",
+  "year": 2025,
+  "town": "Elk Grove Village",
+  "investment": 555000000,
+  "benefit": 34687500,
+  "jobs": 20,
+  "underserved": false
+ },
+ {
+  "company": "HydraVault LLC",
+  "year": 2025,
+  "town": "Chicago",
+  "investment": 270000000,
+  "benefit": 16875000,
+  "jobs": 20,
+  "underserved": true
+ },
+ {
+  "company": "EdgeConnex, Inc.",
+  "year": 2025,
+  "town": "Elk Grove Village",
+  "investment": 501238000,
+  "benefit": 31327375,
+  "jobs": 20,
+  "underserved": true
+ },
+ {
+  "company": "SDC CHI III, LLC",
+  "year": 2025,
+  "town": "Elk Grove Village",
+  "investment": 450000000,
+  "benefit": 28125000,
+  "jobs": 20,
+  "underserved": true
+ }
+]

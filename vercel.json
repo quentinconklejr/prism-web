@@ -2,7 +2,13 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     { "source": "/illinois", "destination": "/illinois/index.html" },
-    { "source": "/nuclear", "destination": "/nuclear/index.html" }
+    { "source": "/nuclear", "destination": "/nuclear/index.html" },
+    { "source": "/illinois/:place", "destination": "/illinois/:place/index.html" },
+    { "source": "/deals", "destination": "/deals/index.html" },
+    { "source": "/deals/:deal", "destination": "/deals/:deal/index.html" },
+    { "source": "/state-bills", "destination": "/state-bills/index.html" },
+    { "source": "/state-tax-deals", "destination": "/state-tax-deals/index.html" },
+    { "source": "/method", "destination": "/method/index.html" }
   ],
   "redirects": [
     { "source": "/preview", "destination": "/", "permanent": false },

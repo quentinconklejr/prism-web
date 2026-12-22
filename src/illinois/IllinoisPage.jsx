@@ -140,7 +140,7 @@ export default function IllinoisPage() {
 
       <footer className="tracker-foot">
         <p>Compiled from the local news and government sources linked in each row. Research, not legal advice.</p>
-        <a className="btn btn-primary" href="/#compare">Compare the signed deals</a>
+        <a className="btn btn-primary" href="/deals">See the signed deals</a>
       </footer>
     </div>
   );

@@ -52,14 +52,14 @@ export default function SignupForm() {
 
   return (
     <section aria-labelledby="signup-heading" className="bg-white border border-slate-200  p-4">
-      <h2 id="signup-heading" className="text-[16px] font-semibold text-slate-800">Weekly updates</h2>
+      <h2 id="signup-heading" className="text-[16px] font-semibold text-slate-800">Monthly summary</h2>
       <p className="mt-1 text-[15px] text-slate-600 leading-snug">
-        One email a week with new pauses, votes and rule changes across Illinois.
+        One free email a month with new pauses, votes and rule changes across Illinois.
       </p>
 
       {state === 'done' ? (
         <p role="status" className="mt-3 text-[15px] text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-md px-3 py-2">
-          You're signed up. Watch for the next weekly update.
+          You're signed up. Watch for the next monthly summary.
         </p>
       ) : (
         <form onSubmit={submit} className="relative mt-3 space-y-2">

@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import pages from './record-pages.json';
+import { Highlights } from './Highlights';
 import { PAYMENTS, SCENE } from './deals';
 import { RequestLink, reducedMotion, setMotion } from './shared';
 
@@ -10,16 +10,6 @@ gsap.registerPlugin(ScrollTrigger);
 const RATIO = 2200 / 1700;
 // Where each step begins, as a share of the whole scroll.
 const STARTS = [0.2, 0.38, 0.47, 0.55, 0.63, 0.72, 0.84];
-
-export function Highlights({ cites, on, delay = 0 }) {
-  return cites.flatMap((key) => pages[key].boxes.map(([x, y, w, h], i) => (
-    <span
-      key={`${key}-${i}`}
-      className={`hl${on(key) ? ' is-on' : ''}`}
-      style={{ left: `${x * 100}%`, top: `${y * 100}%`, width: `${w * 100}%`, height: `${h * 100}%`, transitionDelay: `${delay + i * 260}ms` }}
-    />
-  )));
-}
 
 const Leaf = ({ n, cites, step, className }) => (
   <div className={`leaf ${className}`}>

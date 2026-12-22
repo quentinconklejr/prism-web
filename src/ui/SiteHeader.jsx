@@ -17,7 +17,7 @@ export function Mark({ size = 24 }) {
 // what they are with data-tone: dark, slate or light. It slides away while
 // someone scrolls down and comes back when they scroll up.
 const PAGES = [
-  ['compare', 'Compare deals', '/#compare'],
+  ['deals', 'Signed deals', '/deals'],
   ['illinois', 'Illinois tracker', '/illinois'],
   ['nuclear', 'Nuclear map', '/nuclear'],
   ['offers', 'Services', '/#offers'],

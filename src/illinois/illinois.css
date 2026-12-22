@@ -22,3 +22,20 @@ html, body { overflow-x: clip; }
 .tracker-foot { background: var(--ox); color: var(--ox-tint); padding: 48px max(var(--gutter), calc(50vw - 780px)); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; font-size: 15px; }
 .tracker-foot .btn { background: #fff; color: var(--ox); }
 .mapboxgl-popup-content { font-family: var(--sans); font-size: 14px; border-radius: 0; border: 0; }
+
+/* The A to Z list under the map. Written into the page at build time. */
+.directory { background: #fff; padding: clamp(56px, 6vw, 96px) max(var(--gutter), calc(50vw - 780px)); }
+.directory h2 { font-size: clamp(28px, 2.9vw, 46px); line-height: 1.04; font-weight: 560; font-stretch: 108%; letter-spacing: -0.03em; }
+.dir-group { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 12px 40px; padding: 24px 0; border-top: 1px solid var(--rule); }
+.directory h2 + .dir-group { margin-top: 34px; border-top: 2px solid var(--ink); }
+.dir-group h3 { font-size: 17px; font-weight: 600; display: flex; align-items: center; gap: 10px; align-self: start; }
+.dir-group h3::before { content: ''; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--gray); }
+.dir-group .st-pause_in_effect::before { background: var(--ox); }
+.dir-group .st-rules_adopted::before { background: var(--steel); }
+.dir-group .st-pause_proposed::before { background: #fff; border: 2.5px solid var(--ox); }
+.dir-group ul { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; list-style: none; }
+.directory a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; padding: 3px 0; }
+.directory a:hover { text-decoration-color: currentColor; }
+.dir-more { display: flex; flex-wrap: wrap; gap: 8px 28px; padding-top: 24px; border-top: 1px solid var(--rule); font-weight: 560; }
+@media (max-width: 760px) { .dir-group { grid-template-columns: 1fr; } }
+#root { height: auto; min-height: 100vh; }

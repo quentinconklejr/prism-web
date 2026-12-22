@@ -66,6 +66,15 @@ One family: Mona Sans, variable width. Wide and medium for headings, normal widt
 - Finder: `/` or Ctrl K opens a search over every tracked place and deal.
 - Held column: a deal kept for clients shows how many terms are on file and a button to ask for it. Nothing is blurred or faked.
 
+## Deal, place and reference pages
+
+Built as plain HTML by `npm run build` (scripts/build-pages.js) from two files: `src/deals/record.js` for agreements and `public/data/illinois-rules.csv` for local rules. Adding a row or a deal adds its page, its links and its sitemap line.
+
+- Order on every page: the answer in words, the facts, the source, what's nearby, how to cite it.
+- One tilted document page in the header, with its clause highlighted, hanging over the edge of the field. The rest of the pages sit flat in a grid lower down.
+- Bars are oxblood for money promised to towns and steel for state figures.
+- After changing a deal, run `python3 scripts/build-share-images.py` to redraw the link previews.
+
 ## Tools
 
 The Illinois tracker and the nuclear map use the same header, type and colors as the site, and stay denser because people work in them. Steel blue is a good score, oxblood is the brand, a pause, or a high cost. An Illinois county picked on the nuclear map shows its data center rules from the tracker.

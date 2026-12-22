@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { flushSync } from 'react-dom';
 import { citation, DEALS, HELD, RECORD, ROWS } from './deals';
+import { dealByKey } from '../deals/record';
 import PageSheet from './PageSheet';
 import { RequestLink, transition } from './shared';
 
@@ -24,8 +25,8 @@ export default function Compare({ open, setOpen }) {
         <div className="compare-top">
           <h2 id="compare-title">Put the deals side by side.</h2>
           <p className="lead">
-            Press a page number and the page opens with the clause marked. This is a slice of the
-            record: {RECORD.terms} terms from {RECORD.deals} deals in {RECORD.towns}.
+            Press a page number and the page opens with the clause marked. These four come from a
+            record of {RECORD.deals} agreements in {RECORD.towns} Illinois towns. <a href="/deals">See them all</a>
           </p>
         </div>
 
@@ -47,7 +48,7 @@ export default function Compare({ open, setOpen }) {
                 <th scope="col"><span className="sr-only">Term</span></th>
                 {deals.map((d) => (
                   <th key={d.key} scope="col" data-solo={solo === d.key} style={{ viewTransitionName: `head-${d.key}` }}>
-                    <span className="deal-name">{d.name}</span>
+                    <span className="deal-name"><a href={`/deals/${dealByKey(d.key).slug}`}>{d.name}</a></span>
                     <span className="deal-meta">{d.town}, {d.date}</span>
                     <span className="deal-meta">{d.who}</span>
                   </th>

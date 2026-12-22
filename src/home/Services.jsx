@@ -4,6 +4,7 @@ import { RequestLink, reducedMotion, setMotion } from './shared';
 import LeadForm from './LeadForm';
 import SignupForm from './SignupForm';
 import { Mark } from '../ui/SiteHeader';
+import { FootNav } from '../ui/FootNav';
 
 const LIST = [
   {
@@ -19,6 +20,7 @@ const LIST = [
   {
     ...product('rules-watch'), lead: 'For the towns your clients care about',
     points: [
+      'A weekly issue with every new pause, vote and rule change in Illinois.',
       'An email before each hearing, vote and pause end in the places you pick.',
       'The agenda, the draft rule when it’s posted, and what changed after the vote.',
     ],
@@ -85,7 +87,7 @@ export function Services() {
 }
 
 const RULES = [
-  ['A page for every deal term.', 'If we can’t point to the page, it stays off the record.'],
+  ['A page for every deal term.', 'If we can’t point to the page, it stays off the record. Mistakes get fixed and listed.'],
   ['Gaps are labeled.', 'A missing document says “Not on file” until we have it.'],
   ['We stay neutral.', 'We don’t lobby and we don’t take sides on a project.'],
   ['Towns read free.', 'The Illinois tracker is open to every local government.'],
@@ -139,17 +141,11 @@ export function Footer() {
     <footer className="foot on-ox" data-section-tone="dark" ref={ref}>
       <div className="wrap foot-grid" id="brief">
         <div className="foot-sign">
-          <h2>Illinois data center rules, once a week.</h2>
-          <p>New pauses, votes and rule changes by email. Free.</p>
+          <h2>Illinois data center rules, once a month.</h2>
+          <p>The month’s new pauses, votes and rule changes by email. Free.</p>
           <SignupForm />
         </div>
-        <nav aria-label="Footer">
-          <a href="/#compare">Compare deals</a>
-          <a href="/illinois">Illinois tracker</a>
-          <a href="/#offers">Services</a>
-          <a href="/#about">About</a>
-          <a href="/nuclear">Nuclear map</a>
-        </nav>
+        <FootNav />
       </div>
       <div className="wrap foot-end">
         <span className="wordmark"><Mark /><span>PRISM Siting</span></span>

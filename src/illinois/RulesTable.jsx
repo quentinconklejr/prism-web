@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { slugOf } from './slug';
 import { DETAIL_FIELDS, formatIsoDate, looseDate, statusInfo, statusRank } from './rules';
 
 const text = (k) => (r) => String(r[k] ?? '').toLowerCase();
@@ -98,7 +99,7 @@ export default function RulesTable({ rows }) {
             {sorted.map((r, i) => (
               <tr key={r.id} className={`border-b border-slate-100 align-top ${i % 2 ? 'bg-slate-50/60' : 'bg-white'}`}>
                 <td className="px-3 py-2.5 min-w-[8rem]">
-                  <div className="font-medium text-slate-800">{r.jurisdiction}</div>
+                  <div className="font-medium"><Place r={r} /></div>
                   <div className="text-slate-500">{r.jurisdiction_type}</div>
                 </td>
                 <td className="px-3 py-2.5 whitespace-nowrap text-slate-700">{r.county}</td>
@@ -123,7 +124,7 @@ export default function RulesTable({ rows }) {
           <li key={r.id} className="px-3 py-3 text-[15px]">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <div className="font-semibold text-slate-800">{r.jurisdiction}</div>
+                <div className="font-semibold"><Place r={r} /></div>
                 <div className="text-[14px] text-slate-500">
                   {[r.jurisdiction_type, r.county && `${r.county} County`].filter(Boolean).join(', ')}
                 </div>
@@ -147,6 +148,10 @@ export default function RulesTable({ rows }) {
     </div>
   );
 }
+
+const Place = ({ r }) => (
+  <a href={`/illinois/${slugOf(r.jurisdiction)}`} className="text-slate-800 underline decoration-slate-300 underline-offset-2 hover:decoration-slate-800">{r.jurisdiction}</a>
+);
 
 export function StatusPill({ status }) {
   const s = statusInfo(status);

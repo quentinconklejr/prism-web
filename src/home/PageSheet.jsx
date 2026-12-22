@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { citation, CITED } from './deals';
-import { Highlights } from './Reader';
+import { Highlights } from './Highlights';
 
 // The source page behind a figure. Opens on the cited clause, draws the
 // highlighter over it, and steps through every citation with the arrow keys.
@@ -65,7 +65,7 @@ export default function PageSheet({ id, onChange, onClose }) {
           </div>
           <footer className="sheet-foot">
             <p><strong>{cite.doc.name}, PDF page {cite.page}.</strong> {cite.doc.what}.{' '}
-              {cite.doc.url ? <a href={`${cite.doc.url}#page=${cite.page}`} target="_blank" rel="noreferrer">Open the city’s PDF</a> : 'Obtained by public records request.'}
+              {cite.doc.at ? <a href={cite.doc.at(cite.page)} target="_blank" rel="noreferrer">Open the city’s PDF</a> : 'Obtained by public records request.'}
             </p>
             <div className="sheet-step">
               <button type="button" onClick={() => go(-1)}>Previous</button>

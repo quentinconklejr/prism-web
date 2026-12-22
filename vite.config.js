@@ -17,6 +17,10 @@ const illinoisRoute = () => {
     if (req.url === '/nuclear' || req.url?.startsWith('/nuclear?')) {
       req.url = req.url.replace('/nuclear', '/nuclear/index.html')
     }
+    // Built pages: /deals/meta-dekalb -> /deals/meta-dekalb/index.html
+    else if (/^\/(deals|state-bills|state-tax-deals|method|illinois\/[a-z0-9-]+)(\/[a-z0-9-]+)?(\?|$)/.test(req.url ?? '')) {
+      req.url = req.url.replace(/(\?|$)/, '/index.html$1')
+    }
     next()
   }
   return {
@@ -29,11 +33,14 @@ const illinoisRoute = () => {
 export default defineConfig({
   plugins: [illinoisRoute(), react(), tailwindcss()],
   build: {
+    copyPublicDir: !process.argv.includes('--ssr'),
     rolldownOptions: {
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         illinois: fileURLToPath(new URL('./illinois/index.html', import.meta.url)),
         nuclear: fileURLToPath(new URL('./nuclear/index.html', import.meta.url)),
+        // The shell for every static page. scripts/build-pages.js fills it in.
+        page: fileURLToPath(new URL('./pages/index.html', import.meta.url)),
       },
     },
   },

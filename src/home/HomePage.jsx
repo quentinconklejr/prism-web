@@ -5,6 +5,7 @@ import Lenis from 'lenis';
 import SiteHeader from '../ui/SiteHeader';
 import Reader from './Reader';
 import Compare from './Compare';
+import Findings from './Findings';
 import RecordMap from './RecordMap';
 import Finder from './Finder';
 import { About, Footer, Request, Services } from './Services';
@@ -67,6 +68,7 @@ export default function HomePage() {
         <PaidNote />
         <Reader />
         <Compare open={cite} setOpen={setCite} />
+        <Findings />
         {error && <p className="wrap load-error">The Illinois map didn’t load. Reload the page, or open the <a href="/illinois">tracker</a>.</p>}
         {data ? <RecordMap data={data} place={place} setPlace={setPlace} onFind={() => setFinding(true)} /> : !error && <div className="state-wait" data-section-tone="slate" />}
         <Services />
@@ -82,6 +84,7 @@ export default function HomePage() {
 // Shown after Stripe sends a buyer back with ?paid=<product>.
 function PaidNote() {
   const [p] = useState(() => {
+    if (typeof window === 'undefined') return null;
     const key = new URLSearchParams(window.location.search).get('paid');
     return key ? product(key) : null;
   });
