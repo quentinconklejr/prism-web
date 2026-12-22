@@ -51,7 +51,7 @@ export default function CandidatesTable({
 
   if (!activeRows.length) {
     return (
-      <div className="flex items-center justify-center h-full text-slate-500 text-[13px] p-4">
+      <div className="flex items-center justify-center h-full text-slate-500 text-[14px] p-4">
         No counties match the current filters.
       </div>
     );
@@ -63,20 +63,20 @@ export default function CandidatesTable({
     <div className="flex flex-col h-full min-h-0 bg-white">
       {/* Header bar */}
       <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-2 sm:py-2.5 border-b border-slate-200 bg-slate-50 shrink-0">
-        <span className="text-[13px] font-semibold text-slate-600">
-          Top 20 Candidates
+        <span className="text-[14px] font-semibold text-slate-600">
+          Top 20 counties
         </span>
         <button
           onClick={downloadCsv}
-          className="text-[12px] text-blue-700 hover:text-blue-900 font-medium border border-blue-200 hover:border-blue-400 bg-white rounded-md px-2.5 py-1 transition-colors shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          className="text-[13px] text-blue-700 hover:text-blue-900 font-medium border border-blue-200 hover:border-blue-400 bg-white rounded-md px-2.5 py-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
         >
-          ↓ Export CSV
+          Export CSV
         </button>
       </div>
 
       {/* Table */}
       <div className="overflow-auto flex-1">
-        <table className="w-full text-[12px] border-collapse">
+        <table className="w-full text-[13px] border-collapse">
           <thead className="sticky top-0 z-10 bg-slate-50 border-b border-slate-200">
             <tr>
               {isLwr && <Th>Rank</Th>}
@@ -122,8 +122,8 @@ export default function CandidatesTable({
                   }`}
                 >
                   {isLwr && (
-                    <Td className={`text-slate-500 font-mono ${isSelected ? 'text-blue-700' : ''}`}>
-                      {row.rank > 0 ? `#${parseInt(row.rank)}` : '—'}
+                    <Td className={`text-slate-500 ${isSelected ? 'text-blue-700' : ''}`}>
+                      {row.rank > 0 ? `#${parseInt(row.rank)}` : 'n/a'}
                     </Td>
                   )}
                   <Td className={`font-medium max-w-[140px] truncate ${isSelected ? 'text-blue-900' : 'text-slate-800'}`}>
@@ -131,24 +131,24 @@ export default function CandidatesTable({
                   </Td>
                   <Td className="text-slate-500">{row.state}</Td>
                   {/* Score cell — highlighted blue background */}
-                  <td className={`px-3 py-2 whitespace-nowrap font-mono font-semibold text-[12px] ${
+                  <td className={`px-3 py-2 whitespace-nowrap font-semibold text-[13px] ${
                     isSelected
                       ? 'bg-blue-100 text-blue-900'
                       : 'bg-blue-50 text-blue-800'
                   }`}>
-                    {displayScore?.toFixed(3) ?? '—'}
+                    {displayScore?.toFixed(3) ?? 'n/a'}
                   </td>
-                  <Td className="font-mono text-slate-600 text-right">{(row.pga_max ?? 0).toFixed(3)}</Td>
-                  <Td className="font-mono text-slate-600 text-right">{((row.pct_sfha ?? 0) * 100).toFixed(1)}%</Td>
-                  <Td className="font-mono text-slate-600 text-right">{(row.population_density ?? 0).toFixed(1)}</Td>
-                  <Td className="font-mono text-slate-600 text-right">{(row.max_voltage ?? 0).toFixed(0)}</Td>
+                  <Td className="text-slate-600 text-right">{(row.pga_max ?? 0).toFixed(3)}</Td>
+                  <Td className="text-slate-600 text-right">{((row.pct_sfha ?? 0) * 100).toFixed(1)}%</Td>
+                  <Td className="text-slate-600 text-right">{(row.population_density ?? 0).toFixed(1)}</Td>
+                  <Td className="text-slate-600 text-right">{(row.max_voltage ?? 0).toFixed(0)}</Td>
                   {isLwr && (
                     <Td className="text-amber-500 font-bold text-center">
                       {row.on_nsga2_pareto ? '★' : ''}
                     </Td>
                   )}
                   {showCoal && (
-                    <Td className="font-mono text-violet-700 text-right">
+                    <Td className="text-violet-700 text-right">
                       {row.has_coal_plant ? (row.coal_capacity_mw ?? 0).toFixed(0) : ''}
                     </Td>
                   )}
@@ -161,8 +161,8 @@ export default function CandidatesTable({
 
       {/* Footer note */}
       {isLwr && (
-        <div className="px-4 py-1.5 text-[11px] text-slate-500 border-t border-slate-100 bg-slate-50 shrink-0 [@media(max-height:820px)]:hidden">
-          ★ Pareto-front counties — non-dominated across all 6 criteria, outlined in amber on the map.
+        <div className="px-4 py-1.5 text-[12px] text-slate-500 border-t border-slate-100 bg-slate-50 shrink-0 [@media(max-height:820px)]:hidden">
+          ★ Pareto-front counties: non-dominated across all 6 criteria, outlined in gold on the map.
         </div>
       )}
     </div>
@@ -171,7 +171,7 @@ export default function CandidatesTable({
 
 function Th({ children, highlight, right }) {
   return (
-    <th className={`px-3 py-2 ${right ? 'text-right' : 'text-left'} font-semibold whitespace-nowrap text-[12px] text-slate-600 ${
+    <th className={`px-3 py-2 ${right ? 'text-right' : 'text-left'} font-semibold whitespace-nowrap text-[13px] text-slate-600 ${
       highlight ? 'bg-blue-50 text-blue-700' : ''
     }`}>
       {children}

@@ -5,15 +5,15 @@ import Papa from 'papaparse';
 export const RULES_CSV = '/data/illinois-rules.csv';
 export const COUNTIES_GEOJSON = '/data/illinois_counties.geojson';
 
-// Okabe-Ito colours: distinguishable with the common forms of colour blindness,
-// and the two pause states share a hue family so "proposed" reads as the
-// lighter version of "in effect". Order here is the legend order and also the
+// Site colors (DESIGN.md). Dark oxblood, mid blue, pale rose and gray also differ
+// in lightness, so they hold up with the common forms of color blindness, and
+// every use names the status in words. Order here is the legend order and also the
 // precedence when a county has more than one county-level row.
 export const STATUSES = {
-  pause_in_effect: { label: 'Pause in effect', color: '#D55E00' },
-  rules_adopted:   { label: 'Rules adopted',   color: '#0072B2' },
-  pause_proposed:  { label: 'Pause proposed',  color: '#E69F00' },
-  other_action:    { label: 'Other action',    color: '#9CA3AF' },
+  pause_in_effect: { label: 'Pause in effect', color: '#5A1022' },
+  rules_adopted:   { label: 'Rules adopted',   color: '#2F5C8A' },
+  pause_proposed:  { label: 'Pause proposed',  color: '#D99AA8' },
+  other_action:    { label: 'Other action',    color: '#858B98' },
 };
 const STATUS_ORDER = Object.keys(STATUSES);
 const UNKNOWN_COLOR = '#CBD5E1';

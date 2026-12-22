@@ -1,0 +1,36 @@
+@import './index.css';
+@import './ui/tokens.css';
+
+/* The nuclear tool's Tailwind classes, repointed at the site's colors. Steel is
+   the score and oxblood is the brand and anything you press (DESIGN.md). */
+:root {
+  --color-blue-50: #edf2f7; --color-blue-100: #dce6ef; --color-blue-200: #c9d8e6; --color-blue-400: #6590b6;
+  --color-blue-500: #5a1022; --color-blue-600: #5a1022; --color-blue-700: #264c73; --color-blue-800: #1d3d5e; --color-blue-900: #14304d;
+  --color-slate-50: #f4f5f7; --color-slate-100: #e9ebef; --color-slate-200: #dcdfe5; --color-slate-300: #c3c8d2;
+  --color-slate-400: #6f7583; --color-slate-500: #50545e; --color-slate-600: #3d4149; --color-slate-700: #2b2e34;
+  --color-slate-800: #17181c; --color-slate-900: #17181c;
+  --radius-md: 6px;
+}
+html, body, #root { font-family: var(--sans); color: var(--ink); background: var(--slate); }
+:focus-visible { outline-color: var(--steel); }
+.site-header a { text-decoration: none; }
+.tool-title { font-stretch: 108%; letter-spacing: -0.03em; }
+.tool table, .metrics, .tool input + * { font-variant-numeric: lining-nums; }
+.metrics > * + * { border-left: 1px solid var(--color-slate-200); }
+.metrics .font-bold { font-weight: 600; letter-spacing: -0.03em; }
+@media (max-width: 1279px) { .metrics > :nth-child(3) { border-left: 0; } .metrics > :nth-child(n + 3) { border-top: 1px solid var(--color-slate-200); } }
+@media (max-width: 639px) { .metrics > :nth-child(n + 3) { display: none; } }
+.prism-slider::-webkit-slider-thumb { background: #fff; border: 5px solid var(--ox); width: 18px; height: 18px; margin-top: -6px; box-shadow: none; }
+.prism-slider::-moz-range-thumb { background: #fff; border: 5px solid var(--ox); width: 10px; height: 10px; box-shadow: none; }
+.mapboxgl-popup-content { font-family: var(--sans); font-size: 14px; border: 0; border-radius: 0; box-shadow: 0 12px 30px -10px rgb(23 24 28 / 0.4); }
+::-webkit-scrollbar { width: 9px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: #c3c8d2; }
+
+.local-rules { background: var(--ox); color: #fff; padding: 14px 16px 16px; font-size: 14px; line-height: 1.45; }
+.local-rules h3 { font-size: 15px; font-weight: 600; }
+.local-rules ul { margin-top: 8px; display: grid; gap: 8px; }
+.local-rules li { display: flex; gap: 10px; }
+.local-rules p { margin-top: 6px; color: var(--ox-tint); }
+.local-rules strong { font-weight: 600; }
+.local-rules .dot { flex: none; width: 11px; height: 11px; margin-top: 5px; border-radius: 50%; box-shadow: 0 0 0 1.5px #fff; }
+.local-rules a { display: inline-block; margin-top: 10px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.local-rules a:focus-visible { outline-color: #fff; }

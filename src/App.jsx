@@ -1,12 +1,13 @@
 import { useState, useMemo, useEffect } from 'react';
 import { useData } from './useData';
 import { computeSmrScores } from './scoring';
+import SiteHeader from './ui/SiteHeader';
 import Sidebar from './components/Sidebar';
 import MetricsBar from './components/MetricsBar';
 import Map from './components/Map';
 import DetailPanel from './components/DetailPanel';
 import CandidatesTable from './components/CandidatesTable';
-import { COST_RAMP, costScore } from './cost';
+import { COST_RAMP, SCORE_RAMP, costScore } from './cost';
 
 // Below this width the map and the panels cannot sit side by side without
 // squeezing the map, so controls and results move into overlays. Matches the
@@ -22,7 +23,11 @@ export default function App() {
   const [popFilter,   setPopFilter]     = useState(10000);
   const [paretoOnly,  setParetoOnly]    = useState(false);
   const [showCoal,    setShowCoal]      = useState(false);
-  const [selectedGeoid, setSelectedGeoid] = useState(null);
+  // /nuclear?county=17019 opens with that county picked.
+  const [selectedGeoid, setSelectedGeoid] = useState(() => {
+    const c = new URLSearchParams(window.location.search).get('county');
+    return /^\d{5}$/.test(c ?? '') ? c : null;
+  });
 
   // Overlay state, only meaningful below lg
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -127,21 +132,23 @@ export default function App() {
 
   if (error) {
     return (
-      <div className="flex items-center justify-center h-[100dvh] text-red-600 text-sm px-8 text-center bg-slate-50">
-        <div className="bg-white border border-red-200 rounded-lg px-6 py-5 shadow-sm max-w-md">
+      <Shell><div className="flex items-center justify-center flex-1 text-red-600 text-sm px-8 text-center">
+        <div className="bg-white border border-red-200 px-6 py-5 max-w-md">
           <p className="font-semibold text-red-700 mb-1">Error loading data</p>
           <p className="text-slate-500 text-xs">{error}</p>
         </div>
-      </div>
+      </div></Shell>
     );
   }
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center h-[100dvh] text-slate-500 gap-3 bg-slate-50">
-        <div className="prism-spinner w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full" />
-        <p className="text-sm font-medium text-slate-600">Loading PRISM data…</p>
-      </div>
+      <Shell>
+        <div className="flex flex-col items-center justify-center flex-1 gap-3" role="status">
+          <div className="prism-spinner w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full" />
+          <p className="text-[15px] font-medium text-slate-600">Loading county scores</p>
+        </div>
+      </Shell>
     );
   }
 
@@ -167,7 +174,8 @@ export default function App() {
   );
 
   return (
-    <div className="flex h-[100dvh] overflow-hidden bg-[#f1f5f9]">
+    <Shell>
+    <main className="flex flex-1 min-h-0 overflow-hidden">
       <Sidebar
         reactorMode={reactorMode}   setReactorMode={handleSetReactorMode}
         pgaFilter={pgaFilter}       setPgaFilter={setPgaFilter}
@@ -182,42 +190,12 @@ export default function App() {
 
       <div className="flex flex-col flex-1 min-w-0 overflow-hidden">
 
-        {/* Compact header, only below lg where the sidebar is an overlay */}
-        <div className="lg:hidden flex items-center justify-between gap-2 px-3 py-2 bg-white border-b border-slate-200 shrink-0">
-          <div className="flex items-center gap-2 min-w-0">
-            <svg width="24" height="18" viewBox="0 0 38 26" fill="none" aria-hidden="true" className="shrink-0">
-              <polygon points="2,2 2,24 20,13" stroke="#2563eb" strokeWidth="1.5" strokeLinejoin="round" fill="rgba(37,99,235,0.07)" />
-              <line x1="20" y1="13" x2="37" y2="4"  stroke="#1e3a8a" strokeWidth="1.5" strokeLinecap="round" />
-              <line x1="20" y1="13" x2="37" y2="9"  stroke="#2563eb" strokeWidth="1.5" strokeLinecap="round" />
-              <line x1="20" y1="13" x2="37" y2="17" stroke="#3b82f6" strokeWidth="1.5" strokeLinecap="round" />
-              <line x1="20" y1="13" x2="37" y2="22" stroke="#60a5fa" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
-            <span
-              className="truncate"
-              style={{
-                fontFamily: "'Space Grotesk', ui-sans-serif, system-ui, sans-serif",
-                fontWeight: 700, fontSize: '1.05rem', letterSpacing: '0.12em',
-                background: 'linear-gradient(90deg, #1e293b 0%, #2563eb 100%)',
-                WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
-              }}
-            >
-              PRISM
-            </span>
-          </div>
+        {/* Below lg the sidebar is an overlay, so its title and controls sit here. */}
+        <div className="lg:hidden flex items-center justify-between gap-2 px-4 py-2.5 bg-white border-b border-slate-200 shrink-0">
+          <h1 className="font-semibold text-[16px] truncate">Nuclear siting map</h1>
           <div className="flex items-center gap-1.5 shrink-0">
-            <a
-              href="/illinois"
-              className="text-[12px] font-medium text-blue-800 bg-blue-50 border border-blue-200 rounded-md px-2.5 py-1.5 shadow-sm hover:border-blue-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-            >
-              Illinois
-            </a>
             <BarButton onClick={() => setFiltersOpen(true)} expanded={filtersOpen}>Filters</BarButton>
-            <BarButton
-              onClick={() => { setSheetTab('table'); setSheetOpen(true); }}
-              expanded={sheetOpen}
-            >
-              Results
-            </BarButton>
+            <BarButton onClick={() => { setSheetTab('table'); setSheetOpen(true); }} expanded={sheetOpen}>Results</BarButton>
           </div>
         </div>
 
@@ -231,12 +209,11 @@ export default function App() {
 
         {/* SMR mode banner */}
         {reactorMode !== 'LWR' && (
-          <div className="bg-blue-50 border-b border-blue-200 px-4 py-2 text-blue-800 text-[12px] sm:text-[13px] leading-snug shrink-0 flex items-start gap-2 max-h-24 overflow-y-auto">
-            <span className="shrink-0 mt-0.5">ℹ</span>
+          <div className="bg-blue-50 border-b border-blue-200 px-4 py-2 text-blue-800 text-[13px] sm:text-[14px] leading-snug shrink-0 flex items-start gap-2 max-h-24 overflow-y-auto">
             <span>
               {reactorMode === 'SMR - NuScale VOYGR'
-                ? 'NuScale VOYGR mode — NRC-approved EPZ ~400 m (ML22287A155). Supports islanded operation at 115 kV; dry cooling supported; seismic cutoff raised to 0.50 g.'
-                : 'SMR General mode — Xe-100 / KP-FHR profile. Pop cutoff raised to 1,000/mi², full grid score at 230 kV, water proximity relaxed; seismic cutoff 0.50 g.'}
+                ? 'NuScale VOYGR mode. NRC-approved EPZ ~400 m (ML22287A155). Supports islanded operation at 115 kV; dry cooling supported; seismic cutoff raised to 0.50 g.'
+                : 'SMR General mode. Xe-100 / KP-FHR profile. Pop cutoff raised to 1,000/mi², full grid score at 230 kV, water proximity relaxed; seismic cutoff 0.50 g.'}
             </span>
           </div>
         )}
@@ -264,21 +241,21 @@ export default function App() {
             />
           ) : (
             <div className="flex items-center justify-center h-full text-slate-500 text-sm">
-              Loading map…
+              Loading the map
             </div>
           )}
 
           {/* Map legend — scales down on short viewports so it never covers the map */}
-          <div className="absolute bottom-3 left-3 max-w-[min(15rem,55vw)] bg-white/95 border border-slate-200 rounded-lg px-2.5 py-2 text-[10px] sm:text-[11px] text-slate-600 space-y-1 sm:space-y-1.5 pointer-events-none shadow-sm [@media(max-height:700px)]:py-1.5">
+          <div className="absolute bottom-3 left-3 max-w-[min(15rem,55vw)] bg-white/95 border border-slate-200 px-2.5 py-2 text-[12px] sm:text-[12px] text-slate-600 space-y-1 sm:space-y-1.5 pointer-events-none [@media(max-height:700px)]:py-1.5">
             <div className="flex items-center gap-2">
               <span className="inline-block w-8 sm:w-10 h-2.5 rounded shrink-0"
                 style={{ background: mapLayer === 'cost'
                   ? `linear-gradient(to right, ${COST_RAMP.join(', ')})`
-                  : 'linear-gradient(to right, #ffffcc, #d9f0a3, #addd8e, #78c679, #31a354, #006837)' }} />
-              <span>{mapLayer === 'cost' ? 'Est. $/kW (low → high)' : 'Score (low → high)'}</span>
+                  : `linear-gradient(to right, ${SCORE_RAMP.join(', ')})` }} />
+              <span>{mapLayer === 'cost' ? 'Est. $/kW (low to high)' : 'Score (low to high)'}</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="inline-block w-8 sm:w-10 h-2.5 rounded shrink-0" style={{ background: '#f0f0f0' }} />
+              <span className="inline-block w-8 sm:w-10 h-2.5 rounded shrink-0" style={{ background: '#eceef1', boxShadow: 'inset 0 0 0 1px #cdd1d9' }} />
               <span>No data</span>
             </div>
             {reactorMode === 'LWR' && (
@@ -289,7 +266,7 @@ export default function App() {
             )}
             {showCoal && (
               <div className="flex items-center gap-2 [@media(max-height:640px)]:hidden">
-                <span className="inline-block w-4 border-t-2 border-violet-600 shrink-0" />
+                <span className="inline-block w-4 border-t-2 border-slate-900 shrink-0" />
                 <span>Coal infrastructure</span>
               </div>
             )}
@@ -345,6 +322,16 @@ export default function App() {
           </div>
         </div>
       )}
+    </main>
+    </Shell>
+  );
+}
+
+function Shell({ children }) {
+  return (
+    <div className="tool flex flex-col h-[100dvh] overflow-hidden">
+      <SiteHeader page="nuclear" bar tone="dark" />
+      {children}
     </div>
   );
 }
@@ -355,7 +342,7 @@ function BarButton({ children, onClick, expanded }) {
       type="button"
       onClick={onClick}
       aria-expanded={expanded}
-      className="text-[12px] font-medium text-slate-700 bg-white border border-slate-300 rounded-md px-2.5 py-1.5 shadow-sm hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+      className="text-[13px] font-medium text-slate-700 bg-white border border-slate-300 rounded-md px-2.5 py-1.5 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
     >
       {children}
     </button>
@@ -368,7 +355,7 @@ function SheetTab({ children, active, onClick }) {
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`text-[13px] font-medium rounded-md px-3 py-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
+      className={`text-[14px] font-medium rounded-md px-3 py-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
         active ? 'bg-blue-50 text-blue-800' : 'text-slate-500 hover:text-slate-700'
       }`}
     >

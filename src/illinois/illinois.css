@@ -1,0 +1,24 @@
+@import '../index.css';
+@import '../ui/tokens.css';
+
+/* The tracker's Tailwind classes, repointed at the site's colors. */
+:root {
+  --color-blue-50: #f7eef0; --color-blue-200: #e2c3ca; --color-blue-500: #8a3a4c;
+  --color-blue-600: #5a1022; --color-blue-700: #5a1022; --color-blue-900: #430a18;
+  --color-slate-50: #f4f5f7; --color-slate-100: #e9ebef; --color-slate-200: #dcdfe5; --color-slate-300: #cdd1d9;
+  --color-slate-400: #6f7583; --color-slate-500: #5a5f6a; --color-slate-600: #50545e; --color-slate-700: #33363d;
+  --color-slate-800: #17181c; --color-slate-900: #17181c;
+  --radius-md: 6px;
+}
+html, body, #root { font-family: var(--sans); font-size: 16px; line-height: 1.5; color: var(--ink); background: var(--slate); }
+html, body { overflow-x: clip; }
+.site-header a { text-decoration: none; }
+.tracker-top { background: var(--ox); color: #fff; padding: clamp(120px, 11vw, 176px) max(var(--gutter), calc(50vw - 780px)) clamp(48px, 5vw, 80px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 40px 64px; }
+.tracker-top h1 { font-size: clamp(38px, 5vw, 80px); line-height: 0.98; font-weight: 560; font-stretch: 110%; letter-spacing: -0.035em; max-width: 10em; }
+.tracker-top p { margin-top: 22px; max-width: 38em; font-size: clamp(17px, 1.25vw, 20px); color: #f3dfe3; }
+.tracker-top ul { display: grid; grid-template-columns: repeat(2, auto); gap: 22px 44px; font-size: 15px; color: var(--ox-tint); }
+.tracker-top strong { display: block; font-size: clamp(32px, 3vw, 48px); line-height: 1; font-weight: 580; letter-spacing: -0.03em; color: #fff; margin-bottom: 6px; }
+.tracker-main { padding: 32px max(var(--gutter), calc(50vw - 780px)) 72px; }
+.tracker-foot { background: var(--ox); color: var(--ox-tint); padding: 48px max(var(--gutter), calc(50vw - 780px)); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; font-size: 15px; }
+.tracker-foot .btn { background: #fff; color: var(--ox); }
+.mapboxgl-popup-content { font-family: var(--sans); font-size: 14px; border-radius: 0; border: 0; }

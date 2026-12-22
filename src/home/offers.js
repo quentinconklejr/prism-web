@@ -1,5 +1,4 @@
-// What we sell, in the order the price sheet shows it: highest price first, so
-// the $300 subscription reads as the small step it is.
+// What we sell. The page order is set in Services.jsx.
 //
 // Checkout is Stripe Payment Links: no server code and no secret keys here.
 // Each link comes from a Vercel environment variable (see docs/CHECKOUT.md).
@@ -61,13 +60,13 @@ export const product = (key) => PRODUCTS.find((p) => p.key === key);
 // Topics the request form offers. The API accepts any short string, so this
 // list can change without touching api/lead.js.
 export const TOPICS = [
-  'Book a call',
-  'Site screen',
-  'Comparison memo',
-  'Rules Watch',
+  'Agreements sample',
   'Subconsultant one-pager',
+  'Rules Watch',
+  'Comparison memo',
+  'Site screen',
   'Check a place',
-  'Something else',
+  'Book a call',
 ];
 
 // Any button can open the request form with a topic picked (and optionally a
