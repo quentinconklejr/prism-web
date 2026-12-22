@@ -94,6 +94,7 @@ const IllinoisMap = forwardRef(function IllinoisMap(
             d={d}
             className={`place st-${r.status}`}
             data-t={r.t ?? ''}
+            data-id={r.id}
           />
         ))}
       </g>
@@ -106,6 +107,7 @@ const IllinoisMap = forwardRef(function IllinoisMap(
             key={r.id}
             className={`place city st-${r.status}`}
             data-t={r.t ?? ''}
+            data-id={r.id}
             transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`}
           >
             <circle className="ring" r="11" />

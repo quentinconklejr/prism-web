@@ -32,12 +32,12 @@ const asEmail = (f) => mailto(
 export default function LeadForm({
   id,
   topics = TOPICS,
-  defaultTopic = 'Book a call',
+  defaultTopic = TOPICS[0],
   listen = false,
   companyLabel = 'Company',
   companyRequired = false,
-  needLabel = 'What do you need?',
-  needPlaceholder = 'A place, a parcel, a draft ordinance, or the question you need answered.',
+  needLabel = 'Tell us about the job',
+  needPlaceholder = 'The town, the project, the deadline, or the term you need to find.',
   submitLabel = 'Send request',
   doneText = "Got it. You'll hear back from Quentin by email.",
 }) {
@@ -114,6 +114,17 @@ export default function LeadForm({
   const f = (name) => `${id}-${name}`;
   return (
     <form className="lead-form" onSubmit={submit} noValidate aria-describedby={f('note')}>
+      {topics.length > 1 && (
+        <fieldset className="topics">
+          <legend>What do you need?</legend>
+          {topics.map((t) => (
+            <label key={t}>
+              <input type="radio" name="topic" value={t} checked={topic === t} onChange={() => setTopic(t)} />
+              <span>{t}</span>
+            </label>
+          ))}
+        </fieldset>
+      )}
       <div className="field-row">
         <div className="field">
           <label htmlFor={f('name')}>Name</label>
@@ -124,19 +135,11 @@ export default function LeadForm({
           <input id={f('email')} name="email" type="email" autoComplete="email" required />
         </div>
       </div>
-      <div className={topics.length > 1 ? 'field-row' : undefined}>
+      <div>
         <div className="field">
           <label htmlFor={f('company')}>{companyLabel}{companyRequired ? '' : <span className="opt"> (optional)</span>}</label>
           <input id={f('company')} name="company" autoComplete="organization" required={companyRequired} />
         </div>
-        {topics.length > 1 && (
-          <div className="field">
-            <label htmlFor={f('topic')}>About</label>
-            <select id={f('topic')} value={topic} onChange={(e) => setTopic(e.target.value)}>
-              {topics.map((t) => <option key={t}>{t}</option>)}
-            </select>
-          </div>
-        )}
       </div>
       <div className="field">
         <label htmlFor={f('need')}>{needLabel}</label>

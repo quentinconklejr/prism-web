@@ -51,14 +51,14 @@ export default function SignupForm() {
   const off = enabled !== true;
 
   return (
-    <section aria-labelledby="signup-heading" className="bg-white border border-slate-200 rounded-lg shadow-sm p-4">
-      <h2 id="signup-heading" className="text-[14px] font-semibold text-slate-800">Weekly updates</h2>
-      <p className="mt-1 text-[13px] text-slate-600 leading-snug">
+    <section aria-labelledby="signup-heading" className="bg-white border border-slate-200  p-4">
+      <h2 id="signup-heading" className="text-[16px] font-semibold text-slate-800">Weekly updates</h2>
+      <p className="mt-1 text-[15px] text-slate-600 leading-snug">
         One email a week with new pauses, votes and rule changes across Illinois.
       </p>
 
       {state === 'done' ? (
-        <p role="status" className="mt-3 text-[13px] text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-md px-3 py-2">
+        <p role="status" className="mt-3 text-[15px] text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-md px-3 py-2">
           You're signed up. Watch for the next weekly update.
         </p>
       ) : (
@@ -68,7 +68,7 @@ export default function SignupForm() {
             <label>Company <input type="text" name="company" tabIndex={-1} autoComplete="off" /></label>
           </div>
 
-          <label htmlFor="signup-email" className="block text-[12px] font-medium text-slate-600">Email</label>
+          <label htmlFor="signup-email" className="block text-[14px] font-medium text-slate-600">Email</label>
           <div className="flex gap-2">
             <input
               id="signup-email"
@@ -81,21 +81,21 @@ export default function SignupForm() {
               value={email}
               onChange={(e) => { setEmail(e.target.value); if (state === 'error') setState('idle'); }}
               disabled={off}
-              className="min-w-0 flex-1 text-[14px] bg-white border border-slate-300 rounded-md px-2.5 py-1.5 placeholder:text-slate-400 focus:border-blue-500 disabled:bg-slate-50 disabled:text-slate-400"
+              className="min-w-0 flex-1 text-[16px] bg-white border border-slate-300 rounded-md px-2.5 py-1.5 placeholder:text-slate-400 focus:border-blue-500 disabled:bg-slate-50 disabled:text-slate-400"
             />
             <button
               type="submit"
               disabled={off || state === 'sending'}
-              className="shrink-0 text-[13px] font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md px-3 py-1.5 shadow-sm disabled:bg-slate-300 disabled:cursor-not-allowed"
+              className="shrink-0 text-[15px] font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md px-3 py-1.5 disabled:bg-slate-300 disabled:cursor-not-allowed"
             >
               {state === 'sending' ? 'Sending…' : 'Sign up'}
             </button>
           </div>
           {enabled === false && (
-            <p className="text-[12px] text-slate-500">Signups open soon.</p>
+            <p className="text-[14px] text-slate-500">Signups open soon.</p>
           )}
           {state === 'error' && (
-            <p role="alert" className="text-[12px] text-red-700">{error}</p>
+            <p role="alert" className="text-[14px] text-red-700">{error}</p>
           )}
         </form>
       )}

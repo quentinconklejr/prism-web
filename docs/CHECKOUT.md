@@ -81,14 +81,15 @@ to the person who asked, so you answer with one click.
 - Subconsultant offer: `https://www.prismsiting.com/subconsultant` (also
   `/team` and `/alton`). All three redirect to `/#team`.
 - Request form: `https://www.prismsiting.com/#request`
-- The chart: `https://www.prismsiting.com/#chart`
+- Compare the deals: `https://www.prismsiting.com/#compare`
 
-The Alton block in `#team` and the bar at the top of the page hide themselves at
-the deadline (Tue Dec 15, 2026, 4 PM Central). To feature the next RFP, edit
-`RFP` near the top of `src/home/HomePage.jsx`, replace `RFP_WEIGHTS` with that
-RFP's evaluation criteria, and rewrite the quoted points in the `.rfp-callout`
-list. Those quote the Alton RFP's Sections 6 and 7 and its Dec 9 Q&A addendum
-word for word, so check every quote against the new document.
+## The agreements on the homepage
+
+Every deal value is in `src/home/deals.js`, and each one names the page it came
+from. To add or change a citation, edit `CITES` in
+`scripts/build-record-pages.py` and run it with the folders that hold the source
+PDFs. The script stops if a quote isn't on the page it claims. Project Steel is
+held back on purpose; its terms aren't in this repository.
 
 ## The shareable chart
 
