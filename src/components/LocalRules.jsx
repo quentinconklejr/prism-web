@@ -27,7 +27,7 @@ export default function LocalRules({ geoid, county }) {
               <span className="dot" style={{ background: statusInfo(r.status).color }} aria-hidden="true" />
               <span>
                 <strong>{r.jurisdiction}: {statusInfo(r.status).label.toLowerCase()}.</strong> {r.action}.
-                {r.nuclear && <> On nuclear: {r.nuclear}.</>}
+                {r.nuclear && <> {r.status === 'rules_adopted' ? 'Rule' : 'Draft rule'} on nuclear power at data centers: {r.nuclear[0].toLowerCase() + r.nuclear.slice(1)}.</>}
               </span>
             </li>
           ))}
