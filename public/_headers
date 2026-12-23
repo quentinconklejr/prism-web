@@ -4,3 +4,7 @@
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Keep the temporary Cloudflare address out of search results.
+https://prism-web.walterjr-quentin.workers.dev/*
+  X-Robots-Tag: noindex
