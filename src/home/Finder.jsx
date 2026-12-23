@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { DEALS } from './deals';
+import { DEALS } from '../deals/record';
 import { askAbout } from './RecordMap';
 import { statusInfo } from '../illinois/rules';
 
@@ -25,7 +25,7 @@ export default function Finder({ open, setOpen, data, onPlace, onDeal }) {
   }, [open]);
 
   const all = useMemo(() => [
-    ...DEALS.map((d) => ({ id: `d-${d.key}`, name: d.name, sub: `Agreement, ${d.town}`, hay: `${d.name} ${d.who} ${d.town}`, run: () => onDeal(d.key) })),
+    ...DEALS.map((d) => ({ id: `d-${d.slug}`, name: d.name, sub: `Agreement, ${d.town}`, hay: `${d.name} ${d.who} ${d.town}`, run: () => (d.key ? onDeal(d.key) : window.location.assign(`/deals/${d.slug}`)) })),
     ...(data?.rows ?? []).map((r) => ({
       id: `p-${r.id}`, name: r.jurisdiction, st: r.status, first: !r.isCounty,
       sub: `${statusInfo(r.status).label}${r.isCounty ? '' : `, ${r.county} County`}`,

@@ -64,6 +64,14 @@ export default function LeadForm({
     return () => window.removeEventListener(REQUEST_EVENT, onRequest);
   }, [listen, topics]);
 
+  // Deal and place pages link here as /?topic=...&need=...#request.
+  useEffect(() => {
+    if (!listen) return;
+    const q = new URLSearchParams(window.location.search);
+    if (topics.includes(q.get('topic'))) setTopic(q.get('topic'));
+    if (q.get('need')) setNeed((cur) => cur || q.get('need').slice(0, 400));
+  }, [listen, topics]);
+
   const openEmail = (fields) => {
     const href = asEmail(fields);
     setFallback(href);

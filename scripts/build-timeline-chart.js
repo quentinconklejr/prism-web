@@ -63,6 +63,7 @@ if (!events.length) throw new Error('No 2026 rows in the CSV.');
 const verified = rows.map((r) => r.last_verified).filter(Boolean).sort();
 const checkedFrom = isoT(verified[0]);
 const asOf = isoT(verified.at(-1));
+const checkedText = checkedFrom === asOf ? fmtFull(asOf) : `${fmtFull(checkedFrom)} to ${fmtFull(asOf)}`;
 const counts = Object.fromEntries(Object.keys(STATUSES).map((k) => [k, 0]));
 rows.forEach((r) => { counts[r.status] = (counts[r.status] ?? 0) + 1; });
 
@@ -154,7 +155,7 @@ ${labels}
 <text x="${xEnd + 14}" y="${y(N) + 32}" class="end-l">places acted</text>
 ${legend}
 <text x="${X0}" y="584" class="foot">Each point is one Illinois county, city or village, on the date it first acted. Points with only a month in the record sit on the 1st.</text>
-<text x="${X0}" y="606" class="foot">Source: PRISM Siting tracker, prismsiting.com/illinois, with a source for every entry. Checked ${esc(fmtFull(checkedFrom))} to ${esc(fmtFull(asOf))}. Research, not legal advice.</text>
+<text x="${X0}" y="606" class="foot">Source: PRISM Siting tracker, prismsiting.com/illinois, with a source for every entry. Checked ${esc(checkedText)}. Research, not legal advice.</text>
 </svg>`;
 
 /* ---------- Alt text ---------- */
@@ -164,7 +165,7 @@ const keyText = pts.filter((p) => KEY_PLACES[p.jurisdiction] && p !== pts[0])
   .join('; ');
 const first = pts[0];
 const statusText = legendItems.map((i) => `${i.label.toLowerCase()}: ${i.n}`).join(', ');
-const alt = `Step chart of Illinois local data center actions in 2026. The number of counties, cities and villages that have acted climbs from 1 in ${fmt(first.t, { month: 'long' })} (${first.jurisdiction}, ${fmtDay(first.t)}) to ${N} by ${fmt(asOf, { month: 'long' })}. Labeled: ${keyText}. Status today: ${statusText}. Source: PRISM Siting tracker, checked ${fmtFull(checkedFrom)} to ${fmtFull(asOf)}.`;
+const alt = `Step chart of Illinois local data center actions in 2026. The number of counties, cities and villages that have acted climbs from 1 in ${fmt(first.t, { month: 'long' })} (${first.jurisdiction}, ${fmtDay(first.t)}) to ${N} by ${fmt(asOf, { month: 'long' })}. Labeled: ${keyText}. Status today: ${statusText}. Source: PRISM Siting tracker, checked ${checkedText}.`;
 
 /* ---------- Render ---------- */
 

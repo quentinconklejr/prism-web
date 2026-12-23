@@ -358,3 +358,17 @@ path.place:hover, path.place.is-picked { fill-opacity: 1; stroke: var(--ink); st
 .foot nav a:hover { text-decoration: underline; }
 .foot-end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; margin-top: clamp(56px, 7vw, 104px); font-size: 14px; color: var(--ox-tint); }
 .foot-end .wordmark { color: #fff; }
+
+/* ---------- What the record shows ---------- */
+
+.findings { background: var(--paper); padding: 0 0 var(--section); }
+.findings ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(32px, 5vw, 88px); margin-top: clamp(36px, 4vw, 64px); }
+.findings strong { display: block; font-size: clamp(34px, 3.6vw, 60px); line-height: 1; font-weight: 560; letter-spacing: -0.035em; color: var(--ox); text-wrap: balance; }
+.findings p { margin: 18px 0 14px; max-width: 30em; color: var(--ink-2); }
+.deal-name a { text-decoration: none; }
+.home .deal-name a:hover { text-decoration: underline; }
+@media (max-width: 960px) { .findings ul { grid-template-columns: 1fr; } }
+
+/* The homepage also ships as plain markup for readers without scripts. With
+   scripts on it stays hidden for the instant before the real page draws. */
+html[data-motion] .pre { visibility: hidden; }

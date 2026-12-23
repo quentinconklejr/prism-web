@@ -1,21 +1,9 @@
-import pages from './record-pages.json';
+import { COUNTS, DOCS, HELD, PAGES } from '../deals/record';
 
-// The agreements record behind the homepage. Every value here was read from the
-// document named in DOCS, and `cite` points at the page image and the words that
-// get highlighted (see scripts/build-record-pages.py). Nothing on the page that
-// quotes a deal comes from a news report.
-const yorkville = (n) => `https://www.yorkville.il.us/DocumentCenter/View/${n}`;
-
-export const DOCS = {
-  '2026-23': { name: 'Yorkville Ordinance 2026-23', what: 'Project Cardinal development and utility agreements', url: yorkville(13590) },
-  '2026-44': { name: 'Yorkville Ordinance 2026-44', what: 'Project Cardinal annexation amendment', url: yorkville(13600) },
-  '2026-45': { name: 'Yorkville Ordinance 2026-45', what: 'Project Cardinal memorandum of understanding', url: yorkville(13601) },
-  '2026-50': { name: 'Yorkville Ordinance 2026-50', what: 'CyrusOne first amendment', url: yorkville(13586) },
-  'dk2025-050': { name: 'DeKalb Ordinance 2025-050', what: 'Project Vector annexation and development agreement', url: null },
-  'dk2020-023': { name: 'DeKalb Ordinance 2020-023', what: 'Project Ventus (Meta) annexation, development and water agreements', url: null },
-};
-
-export const RECORD = { terms: 62, deals: 'five', towns: 'Yorkville and DeKalb', checked: '2026-12-22' };
+// The four deals the homepage sets side by side, and the scroll scene. Values and
+// page numbers match src/deals/record.js, which holds every deal.
+export { HELD };
+export const RECORD = COUNTS;
 
 export const DEALS = [
   { key: 'cardinal', name: 'Project Cardinal', who: 'Pioneer Development', town: 'Yorkville', date: 'Mar 2026', status: 'Signed by the city. The developer signs when it takes title.' },
@@ -23,8 +11,6 @@ export const DEALS = [
   { key: 'vector', name: 'Project Vector', who: 'JJK 343, LLC', town: 'DeKalb', date: 'Dec 2025', status: 'Signed by both sides.' },
   { key: 'meta', name: 'Meta DeKalb', who: 'Ventus Tech Services LLC', town: 'DeKalb', date: 'Apr 2020', status: 'Signed by both sides.' },
 ];
-
-export const HELD = { key: 'steel', name: 'Project Steel', who: 'Prologis', town: 'Yorkville', terms: 10 };
 
 export const ROWS = [
   {
@@ -42,7 +28,7 @@ export const ROWS = [
     label: 'City electricity tax',
     cells: {
       cardinal: { v: 'Paid on fuel cells too', t: 'Power made on site pays the city what the tax would have been.', cite: 'cardinal-power' },
-      cyrus: { v: 'Repayment cancelled', t: 'The city had agreed to repay water and sewer costs out of utility taxes. That was deleted.', cite: 'cyrus-tax' },
+      cyrus: { v: 'Rebate cancelled', t: 'The 2024 deal gave back 50% to 60% of the tax. The 2026 amendment deleted that.', cite: 'cyrus-tax' },
       vector: { v: 'Half waived, 20 years', t: 'No yearly minimum is stated.', cite: 'vector-tax' },
       meta: { v: '$0.00045 per kWh', t: 'A reduced rate for 20 years, with the yearly minimum above.', cite: 'meta-pay' },
     },
@@ -52,7 +38,7 @@ export const ROWS = [
     label: 'Water',
     cells: {
       cardinal: { v: '42,000 gallons a day', t: 'Average use. Going over costs two times the water rate.', cite: 'cardinal-water' },
-      cyrus: { v: '40,000 gallons a day', t: 'Average use. Going over costs two times the water rate.', cite: 'cyrus-water' },
+      cyrus: { v: '40,000 gallons a day', t: 'Average use, down from 500,000 in 2024. Going over costs two times the water rate.', cite: 'cyrus-water' },
       vector: { v: 'Not on file', t: 'The agreement points to a separate water and sewer agreement that we don’t have.' },
       meta: { v: '200,000 gallons a day', t: 'Reserved for each tier. The water agreement was amended in Oct 2020 and we don’t have that amendment.', cite: 'meta-water' },
     },
@@ -62,7 +48,7 @@ export const ROWS = [
     label: 'Later rules',
     cells: {
       cardinal: { v: 'No data center rules', t: 'The city agrees not to impose new fees or requirements that single out data centers.', cite: 'cardinal-rules' },
-      cyrus: { v: 'Not on file', t: 'The original agreement would show this. We hold the 2026 amendment.' },
+      cyrus: { v: 'Zoning is frozen', t: 'No stricter zoning change applies to the site during the agreement.', cite: 'cyrus-freeze' },
       vector: { v: 'Three-part test', t: 'A later pause applies only if it answers an immediate threat to health and safety, covers the whole city and leaves vested rights alone.', cite: 'vector-rules' },
       meta: { v: 'Two-part test', t: 'A later pause applies only if it’s needed for public health and safety and covers the whole city.', cite: 'meta-rules' },
     },
@@ -80,7 +66,7 @@ export const ROWS = [
 ];
 
 export function citation(key) {
-  const p = pages[key];
+  const p = PAGES[key];
   if (!p) return null;
   const id = p.img.replace('/record/', '').replace(/-p\d+\.webp$/, '');
   return { key, ...p, doc: DOCS[id] };

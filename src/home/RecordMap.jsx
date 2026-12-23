@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import IllinoisMap from './IllinoisMap';
 import { fmtDate, fmtIso, fmtMonth, upcoming } from './data';
 import { statusInfo } from '../illinois/rules';
+import { slugOf } from '../illinois/slug';
 import { openRequest, product } from './offers';
 import { RequestLink, reducedMotion } from './shared';
 
@@ -112,6 +113,7 @@ export default function RecordMap({ data, place, setPlace, onFind }) {
                 <p className={`status st-${card.status}`}>{statusInfo(card.status).label}, {where(card)}</p>
                 <p>{card.action}.{card.ends_or_next_step && card.ends_or_next_step !== 'In effect' ? ` Next: ${card.ends_or_next_step}.` : ''}</p>
                 <p className="place-links">
+                  <a href={`/illinois/${slugOf(card.jurisdiction)}`}>Full entry</a>
                   {card.sources[0] && <a href={card.sources[0].url} target="_blank" rel="noreferrer">Source: {card.sources[0].label}</a>}
                   {picked && <button type="button" onClick={() => setPlace(null)}>Back to the whole state</button>}
                 </p>

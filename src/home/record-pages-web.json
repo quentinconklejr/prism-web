@@ -1,0 +1,230 @@
+{
+ "joliet-money": {
+  "img": "/record/joliet-ada-p16.webp",
+  "page": 16,
+  "boxes": [
+   [
+    0.1835,
+    0.6527,
+    0.7024,
+    0.0206
+   ],
+   [
+    0.1141,
+    0.6699,
+    0.4399,
+    0.0196
+   ]
+  ]
+ },
+ "minooka-tax": {
+  "img": "/record/minooka-2025-24-p19.webp",
+  "page": 19,
+  "boxes": [
+   [
+    0.1359,
+    0.5016,
+    0.5536,
+    0.0203
+   ]
+  ]
+ },
+ "morris-water": {
+  "img": "/record/morris-4692-p8.webp",
+  "page": 8,
+  "boxes": [
+   [
+    0.3032,
+    0.1827,
+    0.148,
+    0.0196
+   ]
+  ]
+ },
+ "morris-money": {
+  "img": "/record/morris-4692-p10.webp",
+  "page": 10,
+  "boxes": [
+   [
+    0.2726,
+    0.294,
+    0.6008,
+    0.019
+   ],
+   [
+    0.1218,
+    0.3111,
+    0.3702,
+    0.0202
+   ]
+  ]
+ },
+ "itasca-rules": {
+  "img": "/record/itasca-ch3-p4.webp",
+  "page": 4,
+  "boxes": [
+   [
+    0.2895,
+    0.6462,
+    0.5988,
+    0.02
+   ],
+   [
+    0.2895,
+    0.663,
+    0.2968,
+    0.02
+   ]
+  ]
+ },
+ "sugargrove-money": {
+  "img": "/record/sugargrove-rda-p21.webp",
+  "page": 21,
+  "boxes": [
+   [
+    0.1835,
+    0.529,
+    0.2802,
+    0.0184
+   ]
+  ]
+ },
+ "mount-money": {
+  "img": "/record/mountprospect-35-25-p3.webp",
+  "page": 3,
+  "boxes": [
+   [
+    0.2935,
+    0.79,
+    0.596,
+    0.0199
+   ],
+   [
+    0.2935,
+    0.8433,
+    0.596,
+    0.0193
+   ]
+  ]
+ },
+ "stream-money": {
+  "img": "/record/elkgrove-47-23-p13.webp",
+  "page": 13,
+  "boxes": [
+   [
+    0.7137,
+    0.2401,
+    0.1597,
+    0.0192
+   ],
+   [
+    0.121,
+    0.2577,
+    0.3544,
+    0.0189
+   ]
+  ]
+ },
+ "prime-money": {
+  "img": "/record/elkgrove-53-21-p8.webp",
+  "page": 8,
+  "boxes": [
+   [
+    0.1532,
+    0.7508,
+    0.4512,
+    0.018
+   ]
+  ]
+ },
+ "hoffman-money": {
+  "img": "/record/hoffman-packet-p120.webp",
+  "page": 120,
+  "boxes": [
+   [
+    0.1145,
+    0.1153,
+    0.7702,
+    0.0196
+   ]
+  ]
+ },
+ "aurora-money": {
+  "img": "/record/aurora-r24-222-p4.webp",
+  "page": 4,
+  "boxes": [
+   [
+    0.7806,
+    0.4401,
+    0.1056,
+    0.0196
+   ],
+   [
+    0.1137,
+    0.4751,
+    0.5847,
+    0.02
+   ]
+  ]
+ },
+ "wooddale-rules": {
+  "img": "/record/wooddale-r24-11-p12.webp",
+  "page": 12,
+  "boxes": [
+   [
+    0.696,
+    0.5916,
+    0.1472,
+    0.0162
+   ],
+   [
+    0.1262,
+    0.6066,
+    0.1669,
+    0.019
+   ]
+  ]
+ },
+ "cyrus-freeze": {
+  "img": "/record/yorkville-2024-33-p9.webp",
+  "page": 9,
+  "boxes": [
+   [
+    0.2935,
+    0.8134,
+    0.5944,
+    0.0196
+   ],
+   [
+    0.1165,
+    0.8308,
+    0.7718,
+    0.0199
+   ],
+   [
+    0.1161,
+    0.8486,
+    0.2823,
+    0.0196
+   ]
+  ]
+ },
+ "rolling-money2": {
+  "img": "/record/rollingmeadows-packet-p380.webp",
+  "page": 380,
+  "boxes": [
+   [
+    0.5964,
+    0.381,
+    0.1018,
+    0.0186
+   ],
+   [
+    0.6,
+    0.6817,
+    0.0952,
+    0.0181
+   ]
+  ]
+ }
+}
