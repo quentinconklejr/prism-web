@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-// Posts to the /api/subscribe Vercel function, which adds the address to Kit.
+// Posts to the /api/subscribe endpoint, which adds the address to Kit.
 // The page asks that function first whether Kit is configured for this
 // deployment; if it is not (or the function is missing, as under `vite dev`),
 // the form stays off and says "Signups open soon".
