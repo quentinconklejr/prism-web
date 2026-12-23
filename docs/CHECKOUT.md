@@ -46,6 +46,9 @@ repeat in live mode.
 
 ## 2. Put the links on the site
 
+**Done December 22, 2026.** The three live links are in `src/home/offers.js`. Use
+the variables below only to swap a link without a code change.
+
 Cloudflare > Workers & Pages > prism-web > Settings > Build > Variables:
 
 | Name | Production | Preview |
@@ -56,7 +59,7 @@ Cloudflare > Workers & Pages > prism-web > Settings > Build > Variables:
 
 `VITE_` variables are built into the page, so **retry the deployment** after adding them.
 Payment Link URLs are public by design, so putting them in the page is safe.
-Leave one unset to keep that product on "request first".
+Leave one unset to keep the live link from `offers.js`.
 
 The maps need `VITE_MAPBOX_TOKEN` in the same place (the public `pk.` token from
 mapbox.com). Without it the maps are blank and the rest of the site works.
