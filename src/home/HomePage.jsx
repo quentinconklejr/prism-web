@@ -88,12 +88,18 @@ function PaidNote() {
     const key = new URLSearchParams(window.location.search).get('paid');
     return key ? product(key) : null;
   });
-  if (!p) return null;
+  const [open, setOpen] = useState(true);
+  if (!p || !open) return null;
   return (
-    <p className="paid-note" role="status">
-      <strong>Payment received for {p.name}.</strong> Stripe has emailed your receipt. Quentin will
-      write to you from {EMAIL} to get started
-      {p.key === 'rules-watch' ? ' and confirm the places you want watched' : ''}.
-    </p>
+    <div className="paid-note" role="status">
+      <div>
+        <p className="paid-title">Payment received for {p.name}</p>
+        <p>
+          Stripe is emailing your receipt. Quentin will write to you from {EMAIL} to get started
+          {p.key === 'rules-watch' ? ' and confirm the places you want watched' : ''}.
+        </p>
+      </div>
+      <button type="button" className="btn btn-primary btn-sm" onClick={() => setOpen(false)}>Got it</button>
+    </div>
   );
 }

@@ -26,7 +26,11 @@ body { margin: 0; }
 .skip:focus { top: 12px; }
 .hp { position: absolute; left: -9999px; }
 .fine { font-size: 14px; line-height: 1.45; color: var(--ink-2); }
-.paid-note { position: relative; z-index: 50; background: #fff; padding: 20px var(--gutter); margin: 0; }
+.paid-note { position: fixed; z-index: 50; left: 50%; bottom: 24px; translate: -50% 0; width: min(760px, calc(100vw - 2 * var(--gutter))); display: flex; align-items: center; gap: 16px 32px; padding: 22px 24px; border-radius: 10px; background: #fff; color: var(--ink); font-size: 16px; line-height: 1.45; box-shadow: 0 1px 2px rgb(30 8 14 / 0.25), 0 30px 70px -20px rgb(30 8 14 / 0.6); }
+.paid-note > div { flex: 1; }
+.paid-note .paid-title { margin-bottom: 4px; font-size: 20px; line-height: 1.2; font-weight: 600; font-stretch: 104%; letter-spacing: -0.015em; }
+.paid-note .btn { flex: none; background: var(--ox); color: #fff; }
+@media (max-width: 640px) { .paid-note { flex-direction: column; align-items: stretch; bottom: 16px; padding: 20px; } }
 .load-error { padding-block: 64px; }
 .swap { animation: swap 420ms var(--ease); }
 @keyframes swap { from { opacity: 0; transform: translateY(10px); } }
