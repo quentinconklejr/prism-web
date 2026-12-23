@@ -1,7 +1,7 @@
 {
   // Cloudflare setup for prismsiting.com. Pushing to main builds and deploys it.
   // Set in the dashboard, never here: RESEND_API_KEY and KIT_API_KEY (secrets),
-  // KIT_FORM_ID, and VITE_MAPBOX_TOKEN as a build variable.
+  // and VITE_MAPBOX_TOKEN as a build variable.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "prism-web",
   "main": "cloudflare/worker.js",
@@ -18,7 +18,9 @@
   },
   "vars": {
     "LEAD_FROM": "PRISM Siting <leads@prismsiting.com>",
-    "LEAD_TO": "quentin@prismsiting.com"
+    "LEAD_TO": "quentin@prismsiting.com",
+    // The "Illinois weekly" form in Kit. Not a secret.
+    "KIT_FORM_ID": "10173417"
   },
   "observability": { "enabled": true }
 }
