@@ -2,7 +2,9 @@
 
 The site stays static. Payments go through Stripe Payment Links (Stripe hosts the
 checkout, receipts and subscriptions). Requests from the lead forms go through
-one small Vercel function, `api/lead.js`, which emails them to you.
+one small function, `api/lead.js`, which emails them to you. The site runs on
+Cloudflare Workers (see `wrangler.jsonc`); `cloudflare/worker.js` calls that
+function.
 
 Nothing here breaks while it isn't set up:
 
@@ -44,7 +46,7 @@ repeat in live mode.
 
 ## 2. Put the links on the site
 
-Vercel > prism-web > Settings > Environment Variables:
+Cloudflare > Workers & Pages > prism-web > Settings > Build > Variables:
 
 | Name | Production | Preview |
 | --- | --- | --- |
@@ -52,9 +54,12 @@ Vercel > prism-web > Settings > Environment Variables:
 | `VITE_STRIPE_LINK_MEMO` | live link | test link |
 | `VITE_STRIPE_LINK_RULES_WATCH` | live link | test link |
 
-`VITE_` variables are built into the page, so **redeploy** after adding them.
+`VITE_` variables are built into the page, so **retry the deployment** after adding them.
 Payment Link URLs are public by design, so putting them in the page is safe.
 Leave one unset to keep that product on "request first".
+
+The maps need `VITE_MAPBOX_TOKEN` in the same place (the public `pk.` token from
+mapbox.com). Without it the maps are blank and the rest of the site works.
 
 ## 3. Lead form email: Resend (about 15 minutes plus DNS time)
 
@@ -62,11 +67,12 @@ Leave one unset to keep that product on "request first".
 2. Add the DNS records Resend shows (SPF/MX on its `send` subdomain and a DKIM
    TXT record) wherever prismsiting.com's DNS lives, then click Verify.
 3. **API Keys > Create**: sending access, limited to prismsiting.com.
-4. Vercel environment variables, Production and Preview:
+4. Cloudflare > Workers & Pages > prism-web > Settings > Variables and Secrets.
+   Only the key is needed there; the other two are already in `wrangler.jsonc`:
 
    | Name | Value |
    | --- | --- |
-   | `RESEND_API_KEY` | the key from step 3 |
+   | `RESEND_API_KEY` (type: Secret) | the key from step 3 |
    | `LEAD_FROM` | `PRISM Siting <leads@prismsiting.com>` |
    | `LEAD_TO` | `quentin@prismsiting.com` (optional, this is the default) |
 

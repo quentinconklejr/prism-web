@@ -1,7 +1,7 @@
 // What we sell. The page order is set in Services.jsx.
 //
 // Checkout is Stripe Payment Links: no server code and no secret keys here.
-// Each link comes from a Vercel environment variable (see docs/CHECKOUT.md).
+// Each link comes from a build variable (see docs/CHECKOUT.md).
 // Until a link is set, the button opens the request form with that product
 // picked, so a buyer can still act without emailing first.
 
